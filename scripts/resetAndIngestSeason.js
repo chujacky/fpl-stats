@@ -1,6 +1,5 @@
 import { pb } from "../next-app/lib/pb.js";
-
-const END_GAMEWEEK = 15;
+import { getLatestFinishedGameweek } from "./fplGameweeks.js";
 
 async function clearCollection(name) {
     const records = await pb.collection(name).getFullList();
@@ -19,14 +18,21 @@ async function resetSeasonData() {
     await clearCollection("teams");
 }
 
-async function ingestBootstrap() {
+async function fetchBootstrap() {
     const response = await fetch("https://fantasy.premierleague.com/api/bootstrap-static/");
     if (!response.ok) {
         throw new Error(`Bootstrap request failed: ${response.status}`);
     }
 
     const data = await response.json();
+    if (!Array.isArray(data.teams) || !Array.isArray(data.elements)) {
+        throw new Error("FPL bootstrap response is missing teams or players");
+    }
 
+    return data;
+}
+
+async function ingestBootstrap(data) {
     for (const team of data.teams) {
         await pb.collection("teams").create({
             team_id: team.id,
@@ -58,7 +64,7 @@ async function ingestBootstrap() {
     console.log(`Ingested ${data.teams.length} teams and ${data.elements.length} players`);
 }
 
-async function ingestMatchStats() {
+async function ingestMatchStats(endGameweek) {
     const players = await pb.collection("players").getFullList();
     const fplToPbMap = new Map(
         players.map((player) => [player.player_id, player.id])
@@ -66,7 +72,7 @@ async function ingestMatchStats() {
 
     let created = 0;
 
-    for (let gameweek = 1; gameweek <= END_GAMEWEEK; gameweek++) {
+    for (let gameweek = 1; gameweek <= endGameweek; gameweek++) {
         const response = await fetch(
             `https://fantasy.premierleague.com/api/event/${gameweek}/live/`
         );
@@ -108,14 +114,18 @@ async function ingestMatchStats() {
         console.log(`Ingested gameweek ${gameweek}`);
     }
 
-    console.log(`Ingested ${created} player_match_stats records through GW ${END_GAMEWEEK}`);
+    console.log(`Ingested ${created} player_match_stats records through GW ${endGameweek}`);
 }
 
 async function main() {
+    const bootstrap = await fetchBootstrap();
+    const latestFinishedGameweek = getLatestFinishedGameweek(bootstrap.events);
+    console.log(`Latest finished gameweek from FPL API: ${latestFinishedGameweek}`);
+
     await resetSeasonData();
-    await ingestBootstrap();
-    await ingestMatchStats();
-    console.log("Current-season ingestion completed through GW 15");
+    await ingestBootstrap(bootstrap);
+    await ingestMatchStats(latestFinishedGameweek);
+    console.log(`Current-season ingestion completed through GW ${latestFinishedGameweek}`);
 }
 
 main().catch((error) => {

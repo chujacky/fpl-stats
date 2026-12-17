@@ -80,7 +80,8 @@ PocketBase collection schemas are maintained as migrations in
 ## Ingest data
 
 The recommended command refreshes all three collections with the current
-bootstrap data and match stats through gameweek 15:
+bootstrap data and match stats through the latest **finished** gameweek reported
+by the FPL API:
 
 ```bash
 npm run ingest:season --prefix next-app
@@ -88,15 +89,15 @@ npm run ingest:season --prefix next-app
 
 This command runs [`scripts/resetAndIngestSeason.js`](./scripts/resetAndIngestSeason.js).
 It **deletes all records** in `player_match_stats`, `players`, and `teams`
-before fetching data from:
+after successfully fetching and checking the bootstrap response, then fetches:
 
 - `https://fantasy.premierleague.com/api/bootstrap-static/`
 - `https://fantasy.premierleague.com/api/event/{gameweek}/live/` for gameweeks
-  1 through 15
+  1 through the latest finished gameweek
 
 Back up `pocketbase/pb_data` before running it if you need to keep existing
-records. The gameweek limit is set by `END_GAMEWEEK` in the script. Ingestion
-is manual; no scheduler is configured.
+records. The latest finished gameweek is determined from the bootstrap API's
+`events[].finished` field. Ingestion is manual; no scheduler is configured.
 
 The standalone scripts [`scripts/ingestBoostrap.js`](./scripts/ingestBoostrap.js)
 and [`scripts/ingestResults.js`](./scripts/ingestResults.js) can also be run
@@ -107,8 +108,10 @@ node scripts/ingestBoostrap.js
 node scripts/ingestResults.js
 ```
 
-These scripts do not perform the full reset-and-refresh workflow; use the
-`ingest:season` command when you want a clean season reload.
+`ingestBoostrap.js` only refreshes the player and team bootstrap data.
+`ingestResults.js` updates match stats through the latest finished gameweek
+without clearing existing records. Use the `ingest:season` command when you
+want a clean season reload.
 
 ## Development commands
 

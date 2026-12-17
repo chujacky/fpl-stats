@@ -1,27 +1,40 @@
 import { pb } from "../next-app/lib/pb.js";
+import { getLatestFinishedGameweek } from "./fplGameweeks.js";
 
 // Upsert function using composite unique index (player + fixture_id)
 async function upsertMatchStat(data) {
+    let existing;
     try {
-        const existing = await pb
+        existing = await pb
             .collection("player_match_stats")
             .getFirstListItem(`player="${data.player}" && fixture_id=${data.fixture_id}`);
-        await pb.collection("player_match_stats").update(existing.id, data);
-        console.log("Updated:", data.player, "fixture:", data.fixture_id);
     } catch (err) {
+        if (err?.status !== 404) {
+            throw err;
+        }
+
         await pb.collection("player_match_stats").create(data);
         console.log("Created:", data.player, "fixture:", data.fixture_id);
+        return;
     }
+
+    await pb.collection("player_match_stats").update(existing.id, data);
+    console.log("Updated:", data.player, "fixture:", data.fixture_id);
 }
 
 // Main ingestion
 async function ingest() {
     try {
         // Get current GW from bootstrap
-        const bootstrap = await fetch(
+        const bootstrapResponse = await fetch(
             "https://fantasy.premierleague.com/api/bootstrap-static/"
-        ).then(r => r.json());
-        const currentGW = bootstrap.events.find(e => e.is_current)?.id || 38;
+        );
+        if (!bootstrapResponse.ok) {
+            throw new Error(`Bootstrap request failed: ${bootstrapResponse.status}`);
+        }
+        const bootstrap = await bootstrapResponse.json();
+        const latestFinishedGameweek = getLatestFinishedGameweek(bootstrap.events);
+        console.log(`Updating completed gameweeks through GW ${latestFinishedGameweek}`);
 
         const players = await pb.collection("players").getFullList();
         const fplToPbMap = {};
@@ -29,7 +42,7 @@ async function ingest() {
             fplToPbMap[p.player_id] = p.id; // player_id is FPL ID in PB
         });
 
-        for (let gw = 1; gw <= 15; gw++) {
+        for (let gw = 1; gw <= latestFinishedGameweek; gw++) {
             console.log(`\n--- Gameweek ${gw} ---`);
 
             // Fetch live stats for GW
@@ -64,7 +77,7 @@ async function ingest() {
                         defensive_contribution: stats.defensive_contribution ?? 0, // FPL field
                     };
 
-                    await pb.collection("player_match_stats").create(record);
+                    await upsertMatchStat(record);
                 }
             }
         }
