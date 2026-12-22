@@ -1,7 +1,10 @@
 // scripts/ingestBootstrap.js
 import { pb } from "../next-app/lib/pb.js";
+import { authenticatePocketBaseSuperuser } from "./authenticatePocketBaseSuperuser.js";
 
 async function ingestBootstrap() {
+    await authenticatePocketBaseSuperuser();
+
     const res = await fetch("https://fantasy.premierleague.com/api/bootstrap-static/");
     const data = await res.json();
 
@@ -14,6 +17,12 @@ async function ingestBootstrap() {
             web_name: player.web_name,
             team_id: player.team,
             position: player.element_type,
+            goals_scored: player.goals_scored ?? 0,
+            assists: player.assists ?? 0,
+            minutes: player.minutes ?? 0,
+            yellow_cards: player.yellow_cards ?? 0,
+            red_cards: player.red_cards ?? 0,
+            saves: player.saves ?? 0,
             now_cost: player.now_cost,
             status: player.status,
             total_points: player.total_points,

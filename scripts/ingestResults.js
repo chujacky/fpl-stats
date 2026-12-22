@@ -1,5 +1,6 @@
 import { pb } from "../next-app/lib/pb.js";
 import { getLatestFinishedGameweek } from "./fplGameweeks.js";
+import { authenticatePocketBaseSuperuser } from "./authenticatePocketBaseSuperuser.js";
 
 // Upsert function using composite unique index (player + fixture_id)
 async function upsertMatchStat(data) {
@@ -25,6 +26,8 @@ async function upsertMatchStat(data) {
 // Main ingestion
 async function ingest() {
     try {
+        await authenticatePocketBaseSuperuser();
+
         // Get current GW from bootstrap
         const bootstrapResponse = await fetch(
             "https://fantasy.premierleague.com/api/bootstrap-static/"
@@ -85,6 +88,7 @@ async function ingest() {
         console.log("\nIngestion completed ✅");
     } catch (err) {
         console.error("Error during ingestion:", err);
+        process.exitCode = 1;
     }
 }
 

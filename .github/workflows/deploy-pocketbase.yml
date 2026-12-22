@@ -1,0 +1,42 @@
+name: Deploy PocketBase to Fly.io
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "pocketbase/**"
+      - ".github/workflows/deploy-pocketbase.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fly-pocketbase-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up flyctl
+        uses: superfly/flyctl-actions/setup-flyctl@1.5
+
+      - name: Validate Fly.io token
+        shell: bash
+        run: |
+          if [[ -z "$FLY_API_TOKEN" ]]; then
+            echo "::error::Set the FLY_API_TOKEN repository secret."
+            exit 1
+          fi
+
+      - name: Deploy PocketBase
+        run: flyctl deploy --remote-only
+        working-directory: pocketbase

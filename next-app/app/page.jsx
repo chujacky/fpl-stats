@@ -3,19 +3,19 @@
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Grid, _ } from "gridjs-react";
+import Link from "next/link";
 import { pb } from "@/lib/pb";
 import { getTeamsMap } from "@/lib/pbHelpers";
 
 const SORT_COLUMNS = [
-    { key: "position", label: "Position", index: 2 },
     { key: "cost", label: "Cost", index: 3, numeric: true },
-    { key: "points", label: "Points", index: 4, numeric: true },
-    { key: "form", label: "Form", index: 5, numeric: true },
-    { key: "dc", label: "Defensive contribution", index: 6, numeric: true },
-    { key: "xg", label: "Expected goals", index: 7, numeric: true },
-    { key: "xa", label: "Expected assists", index: 8, numeric: true },
-    { key: "cleanSheets", label: "Clean sheets", index: 9, numeric: true },
-    { key: "bonus", label: "Bonus", index: 10, numeric: true },
+    { key: "points", label: "Points", index: 6, numeric: true },
+    { key: "form", label: "Form", index: 7, numeric: true },
+    { key: "dc", label: "Defensive contribution", index: 8, numeric: true },
+    { key: "xg", label: "Expected goals", index: 9, numeric: true },
+    { key: "xa", label: "Expected assists", index: 10, numeric: true },
+    { key: "cleanSheets", label: "Clean sheets", index: 11, numeric: true },
+    { key: "bonus", label: "Bonus", index: 12, numeric: true },
 ];
 
 export default function PlayersTable() {
@@ -30,18 +30,22 @@ export default function PlayersTable() {
     const gridRef = useRef(null);
 
     const positionMap = ["GK", "DEF", "MID", "FW"];
+    const selectedSortColumn = SORT_COLUMNS.find(({ key }) => key === selectedSort);
+    const hasHiddenSelectedSortColumn =
+        selectedSortColumn && selectedSortColumn.index !== 3 && selectedSortColumn.index !== 6;
 
     useEffect(() => {
         async function fetchData() {
             try {
-                const teamMap = await getTeamsMap();
+                const [teamMap, playersData] = await Promise.all([
+                    getTeamsMap(),
+                    pb.collection("players").getFullList({
+                        filter: 'status != "u"',
+                        sort: "-total_points"
+                    }),
+                ]);
+
                 setTeamsMap(teamMap);
-
-                const playersData = await pb.collection("players").getFullList({
-                    filter: 'status != "u"',
-                    sort: "-total_points"
-                });
-
                 setPlayers(playersData);
             } catch (err) {
                 console.error(err);
@@ -72,6 +76,8 @@ export default function PlayersTable() {
             teamsMap[p.team_id] || "Unknown",
             positionMap[p.position - 1],
             p.now_cost / 10,
+            p.goals_scored ?? 0,
+            p.assists ?? 0,
             p.total_points ?? 0,
             p.form ?? 0,
             p.defensive_contribution ?? 0,
@@ -120,10 +126,15 @@ export default function PlayersTable() {
 
     return (
         <div className="container p-5">
-            <h1 className="title is-3 has-text-info">FPL Players</h1>
+            <div className="players-page-heading">
+                <h1 className="title is-3 has-text-info">FPL Players</h1>
+                <Link href="/compare" className="button compare-nav-link">
+                    Compare players
+                </Link>
+            </div>
 
             {/* FILTERS */}
-            <div style={{ display: "flex", gap: "1rem", marginBottom: "1rem" }}>
+            <div className="player-filters">
 
                 {/* Position Filter */}
                 <div>
@@ -163,7 +174,7 @@ export default function PlayersTable() {
                 </div>
 
                 {/* Sort Order */}
-                <div>
+                <div className="player-filter-sort">
                     <label className="label">Sort by (descending)</label>
                     <div className="select">
                         <select
@@ -181,15 +192,20 @@ export default function PlayersTable() {
             </div>
 
             {/* GRID */}
-            <div className="players-grid">
+            <div
+                className={`players-grid${hasHiddenSelectedSortColumn ? " has-selected-sort-column" : ""}`}
+                data-sort-column={selectedSortColumn ? selectedSortColumn.index + 1 : undefined}
+            >
                 <Grid
                     ref={gridRef}
                     data={rows}
                     columns={[
                         "Name",
                         "Team",
-                        "Position",
+                        "Pos",
                         "Cost",
+                        "G",
+                        "A",
                         "Points",
                         "Form",
                         "DC",
@@ -200,7 +216,7 @@ export default function PlayersTable() {
                         { name: "fplid", hidden: true }
                     ]}
                     search={true}
-                    sort={true}
+                    sort={false}
                     pagination={{
                         enabled: true,
                         limit: 10,

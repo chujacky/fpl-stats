@@ -1,5 +1,6 @@
 import { pb } from "../next-app/lib/pb.js";
 import { getLatestFinishedGameweek } from "./fplGameweeks.js";
+import { authenticatePocketBaseSuperuser } from "./authenticatePocketBaseSuperuser.js";
 
 async function clearCollection(name) {
     const records = await pb.collection(name).getFullList();
@@ -49,6 +50,12 @@ async function ingestBootstrap(data) {
             web_name: player.web_name,
             team_id: player.team,
             position: player.element_type,
+            goals_scored: player.goals_scored ?? 0,
+            assists: player.assists ?? 0,
+            minutes: player.minutes ?? 0,
+            yellow_cards: player.yellow_cards ?? 0,
+            red_cards: player.red_cards ?? 0,
+            saves: player.saves ?? 0,
             now_cost: player.now_cost,
             status: player.status,
             total_points: player.total_points,
@@ -122,6 +129,7 @@ async function main() {
     const latestFinishedGameweek = getLatestFinishedGameweek(bootstrap.events);
     console.log(`Latest finished gameweek from FPL API: ${latestFinishedGameweek}`);
 
+    await authenticatePocketBaseSuperuser();
     await resetSeasonData();
     await ingestBootstrap(bootstrap);
     await ingestMatchStats(latestFinishedGameweek);

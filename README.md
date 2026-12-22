@@ -55,8 +55,65 @@ npm run dev --prefix next-app
 ```
 
 Open [http://localhost:3000](http://localhost:3000). PocketBase is available at
-[http://127.0.0.1:8080](http://127.0.0.1:8080); this URL is configured in
-[`next-app/lib/pb.js`](./next-app/lib/pb.js).
+[http://127.0.0.1:8080](http://127.0.0.1:8080) by default. To use a different
+PocketBase address, set `NEXT_PUBLIC_POCKETBASE_URL` in `next-app/.env.local`
+before starting Next.js.
+
+## Deploy PocketBase to Fly.io
+
+The PocketBase Fly configuration is [`pocketbase/fly.toml`](./pocketbase/fly.toml).
+It builds the existing Dockerfile, serves over HTTPS, and mounts persistent
+storage at `/pb/pb_data`.
+
+Install `flyctl` and authenticate. If the Fly app does not exist yet, create
+it, then deploy from the PocketBase directory:
+
+```bash
+fly auth login
+fly apps create fpl-stats
+cd pocketbase
+fly deploy
+```
+
+If the app already exists, skip `fly apps create`.
+If `fpl-stats` is already taken on Fly.io, change the `app` value in
+`pocketbase/fly.toml` and use that name instead. After deployment, set up a
+PocketBase superuser and configure the GitHub Actions variable
+`NEXT_PUBLIC_POCKETBASE_URL` to `https://<app-name>.fly.dev`. Add
+`PB_SUPERUSER_EMAIL` and `PB_SUPERUSER_PASSWORD` as GitHub Actions secrets for
+the ingestion workflow. Allow `https://chujacky.github.io` in PocketBase CORS
+settings.
+
+The [`deploy-pocketbase.yml`](./.github/workflows/deploy-pocketbase.yml)
+workflow deploys PocketBase when `pocketbase/` changes on `main`, or when
+manually triggered from the Actions tab. Create a Fly deploy token with
+`fly tokens create deploy --app fpl-stats --expiry 720h` and save it as the
+repository Actions secret `FLY_API_TOKEN`.
+
+## Deploy to GitHub Pages
+
+The workflow in [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)
+builds and deploys the static site on pushes to `main` or when run manually.
+Before the first run:
+
+1. In repository **Settings → Pages**, set the source to **GitHub Actions**.
+2. In **Settings → Secrets and variables → Actions → Variables**, add
+   `NEXT_PUBLIC_POCKETBASE_URL` with the public HTTPS URL of your PocketBase
+   server. This URL is embedded in the frontend bundle, so it is not a secret.
+   If PocketBase CORS is restricted, allow the site origin
+   `https://chujacky.github.io`.
+
+The deployment generates player detail pages from the FPL bootstrap API and
+uses the project base path `/fpl-stats`. The site will be available at
+`https://chujacky.github.io/fpl-stats/`. PocketBase must be reachable by site
+visitors over HTTPS; a local address in `.env.local` will not work for a
+public GitHub Pages deployment.
+
+GitHub Pages deploys only the frontend; PocketBase must be hosted separately.
+For production, the `players`, `teams`, and `player_match_stats` collections
+allow public reads but deny unauthenticated writes. This is configured by
+[`20261222_public_read_only.js`](./pocketbase/pb_migrations/20261222_public_read_only.js).
+Allow the Pages origin in PocketBase CORS settings.
 
 ## Dashboard
 
@@ -71,7 +128,8 @@ PocketBase collection schemas are maintained as migrations in
 [`pocketbase/pb_migrations/`](./pocketbase/pb_migrations/).
 
 - `players` stores FPL player IDs, names, team and position IDs, prices, status,
-  points, and selected performance metrics.
+  goals, assists, minutes, cards, saves, points, and selected performance
+  metrics.
 - `teams` stores the FPL team ID, full name, and three-letter code.
 - `player_match_stats` stores a player relation, fixture and gameweek IDs, and
   per-match statistics such as minutes, goals, assists, cards, and expected
@@ -108,10 +166,22 @@ node scripts/ingestBoostrap.js
 node scripts/ingestResults.js
 ```
 
+Ingestion scripts authenticate as a PocketBase superuser using
+`PB_SUPERUSER_EMAIL` and `PB_SUPERUSER_PASSWORD`. Set these only in the trusted
+environment that runs ingestion (or its secret manager); never expose them in
+the frontend or commit them. To ingest into a remote PocketBase instance, also
+set `NEXT_PUBLIC_POCKETBASE_URL` in the script's environment to its HTTPS URL.
+
 `ingestBoostrap.js` only refreshes the player and team bootstrap data.
 `ingestResults.js` updates match stats through the latest finished gameweek
 without clearing existing records. Use the `ingest:season` command when you
 want a clean season reload.
+
+For production, use the manual **Ingest FPL data** workflow in the GitHub
+Actions tab. Configure the repository variable `NEXT_PUBLIC_POCKETBASE_URL`
+and the repository secrets `PB_SUPERUSER_EMAIL` and `PB_SUPERUSER_PASSWORD`.
+The workflow runs both standalone scripts sequentially and only runs from
+`main`.
 
 ## Development commands
 
