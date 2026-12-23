@@ -8,7 +8,7 @@ is fetched from the public FPL API by the ingestion scripts.
 
 ```text
 .
-├── next-app/                 # Next.js frontend
+├── frontend/                 # Next.js frontend
 │   ├── app/                  # Player list and player detail pages
 │   └── lib/                  # PocketBase client and shared helpers
 ├── pocketbase/
@@ -50,13 +50,13 @@ docker start fpl-pb
 Install frontend dependencies and start Next.js:
 
 ```bash
-npm ci --prefix next-app
-npm run dev --prefix next-app
+npm ci --prefix frontend
+npm run dev --prefix frontend
 ```
 
 Open [http://localhost:3000](http://localhost:3000). PocketBase is available at
 [http://127.0.0.1:8080](http://127.0.0.1:8080) by default. To use a different
-PocketBase address, set `NEXT_PUBLIC_POCKETBASE_URL` in `next-app/.env.local`
+PocketBase address, set `NEXT_PUBLIC_POCKETBASE_URL` in `frontend/.env.local`
 before starting Next.js.
 
 ## Deploy PocketBase to Fly.io
@@ -142,7 +142,7 @@ bootstrap data and match stats through the latest **finished** gameweek reported
 by the FPL API:
 
 ```bash
-npm run ingest:season --prefix next-app
+npm run ingest:season --prefix frontend
 ```
 
 This command runs [`scripts/resetAndIngestSeason.js`](./scripts/resetAndIngestSeason.js).
@@ -188,6 +188,6 @@ The workflow runs both standalone scripts sequentially and only runs from
 Run the linter or create a production build:
 
 ```bash
-npm run lint --prefix next-app
-npm run build --prefix next-app
+npm run lint --prefix frontend
+npm run build --prefix frontend
 ```

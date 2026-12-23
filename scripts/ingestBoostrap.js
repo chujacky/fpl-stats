@@ -1,5 +1,5 @@
 // scripts/ingestBootstrap.js
-import { pb } from "../next-app/lib/pb.js";
+import { pb } from "../frontend/lib/pb.js";
 import { authenticatePocketBaseSuperuser } from "./authenticatePocketBaseSuperuser.js";
 
 async function ingestBootstrap() {

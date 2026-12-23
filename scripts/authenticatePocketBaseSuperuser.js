@@ -1,4 +1,4 @@
-import { pb } from "../next-app/lib/pb.js";
+import { pb } from "../frontend/lib/pb.js";
 
 export async function authenticatePocketBaseSuperuser() {
     const email = process.env.PB_SUPERUSER_EMAIL;
