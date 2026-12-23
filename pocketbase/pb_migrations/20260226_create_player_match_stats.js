@@ -1,6 +1,10 @@
 /// <reference path="../pb_data/types.d.ts" />
 
 migrate((db) => {
+    const playersCollection = db.findAllCollections().find((item) => item && item.name === "players");
+    if (!playersCollection) {
+        throw new Error("The players collection must exist before player_match_stats");
+    }
 
     const collection = new Collection({
         name: "player_match_stats",
@@ -13,7 +17,7 @@ migrate((db) => {
                 name: "player",
                 type: "relation",
                 required: true,
-                collectionId: "pbc_3072146508",
+                collectionId: playersCollection.id,
                 cascadeDelete: true,
                 maxSelect: 1,
             },

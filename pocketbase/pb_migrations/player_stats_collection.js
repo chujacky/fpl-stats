@@ -1,4 +1,6 @@
 migrate((app) => {
+    if (app.findAllCollections().some((collection) => collection && collection.name === "player_match_stats")) return;
+
     let collection = new Collection({
         type: "base",
         name: "player_match_stats",
@@ -19,6 +21,8 @@ migrate((app) => {
 
     app.save(collection);
 }, (app) => {
-    let collection = app.findCollectionByNameOrId("player_match_stats");
+    let collection = app.findAllCollections().find((item) => item && item.name === "player_match_stats");
+    if (!collection || collection.fields.getByName("player")) return;
+
     app.delete(collection);
 });

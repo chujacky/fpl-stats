@@ -1,6 +1,8 @@
 migrate((app) => {
     for (const name of ["player_match_stats", "players", "teams"]) {
-        const collection = app.findCollectionByNameOrId(name);
+        const collection = app.findAllCollections().find((item) => item && item.name === name);
+        if (!collection) continue;
+
         unmarshal({
             "listRule": "",
             "viewRule": "",

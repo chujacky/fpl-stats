@@ -1,6 +1,7 @@
 /// <reference path="../pb_data/types.d.ts" />
 migrate((app) => {
-  const collection = app.findCollectionByNameOrId("pbc_3677822324")
+  const collection = app.findAllCollections().find((item) => item && item.name === "player_match_stats")
+  if (!collection) return;
 
   // update collection data
   unmarshal({
@@ -9,7 +10,8 @@ migrate((app) => {
 
   return app.save(collection)
 }, (app) => {
-  const collection = app.findCollectionByNameOrId("pbc_3677822324")
+  const collection = app.findAllCollections().find((item) => item && item.name === "player_match_stats")
+  if (!collection) return;
 
   // update collection data
   unmarshal({
