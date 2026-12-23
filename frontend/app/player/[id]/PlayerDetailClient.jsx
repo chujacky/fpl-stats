@@ -124,6 +124,7 @@ export default function PlayerDetailClient() {
                 </p>
             </header>
 
+            <p className="mobile-scroll-hint">Swipe horizontally to see more stats</p>
             <div className="player-stats-grid">
                 <Grid
                     data={rows}

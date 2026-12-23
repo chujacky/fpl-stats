@@ -31,8 +31,6 @@ export default function PlayersTable() {
 
     const positionMap = ["GK", "DEF", "MID", "FW"];
     const selectedSortColumn = SORT_COLUMNS.find(({ key }) => key === selectedSort);
-    const hasHiddenSelectedSortColumn =
-        selectedSortColumn && selectedSortColumn.index !== 3 && selectedSortColumn.index !== 6;
 
     useEffect(() => {
         async function fetchData() {
@@ -192,10 +190,7 @@ export default function PlayersTable() {
             </div>
 
             {/* GRID */}
-            <div
-                className={`players-grid${hasHiddenSelectedSortColumn ? " has-selected-sort-column" : ""}`}
-                data-sort-column={selectedSortColumn ? selectedSortColumn.index + 1 : undefined}
-            >
+            <div className="players-grid" data-sort-column={selectedSortColumn.index + 1}>
                 <Grid
                     ref={gridRef}
                     data={rows}
