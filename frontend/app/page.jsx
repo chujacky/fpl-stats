@@ -11,11 +11,11 @@ const SORT_COLUMNS = [
     { key: "cost", label: "Cost", index: 3, numeric: true },
     { key: "points", label: "Points", index: 6, numeric: true },
     { key: "form", label: "Form", index: 7, numeric: true },
-    { key: "dc", label: "Defensive contribution", index: 8, numeric: true },
+    { key: "dc", label: "DC", index: 8, numeric: true },
     { key: "xg", label: "Expected goals", index: 9, numeric: true },
     { key: "xa", label: "Expected assists", index: 10, numeric: true },
-    { key: "cleanSheets", label: "Clean sheets", index: 11, numeric: true },
-    { key: "bonus", label: "Bonus", index: 12, numeric: true },
+    { key: "cleanSheets", label: "CS", index: 11, numeric: true },
+    { key: "bonus", label: "B", index: 12, numeric: true },
 ];
 
 export default function PlayersTable() {
@@ -212,7 +212,7 @@ export default function PlayersTable() {
                         "xG",
                         "xA",
                         "CS",
-                        "Bonus",
+                        "B",
                         { name: "fplid", hidden: true }
                     ]}
                     search={true}

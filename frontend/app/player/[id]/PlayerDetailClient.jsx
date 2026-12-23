@@ -129,12 +129,12 @@ export default function PlayerDetailClient() {
                     data={rows}
                     columns={[
                         "GW",
-                        "Mins",
+                        "min",
                         "G",
                         "A",
                         "CS",
                         "GC",
-                        "BP",
+                        "B",
                         "YC",
                         "RC",
                         "S",
