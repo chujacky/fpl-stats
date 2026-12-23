@@ -120,6 +120,7 @@ Allow the Pages origin in PocketBase CORS settings.
 - `/` lists players, with search, sorting, and position/team filters.
 - Select a player row to open `/player/[id]` and view that player's gameweek
   statistics.
+- `/price-tracker` shows FPL price-change progress and projections.
 - Team labels use the three-letter team codes stored in PocketBase.
 
 ## Data collections
@@ -128,8 +129,9 @@ PocketBase collection schemas are maintained as migrations in
 [`pocketbase/pb_migrations/`](./pocketbase/pb_migrations/).
 
 - `players` stores FPL player IDs, names, team and position IDs, prices, status,
-  goals, assists, minutes, cards, saves, points, and selected performance
-  metrics.
+  goals, assists, minutes, cards, saves, points, selected performance metrics,
+  and the latest price-change progress and projections from the FPL bootstrap
+  API.
 - `teams` stores the FPL team ID, full name, and three-letter code.
 - `player_match_stats` stores a player relation, fixture and gameweek IDs, and
   per-match statistics such as minutes, goals, assists, cards, and expected
@@ -155,7 +157,7 @@ after successfully fetching and checking the bootstrap response, then fetches:
 
 Back up `pocketbase/pb_data` before running it if you need to keep existing
 records. The latest finished gameweek is determined from the bootstrap API's
-`events[].finished` field. Ingestion is manual; no scheduler is configured.
+`events[].finished` field. Season and match-stat ingestion is manual.
 
 The standalone scripts [`scripts/ingestBoostrap.js`](./scripts/ingestBoostrap.js)
 and [`scripts/ingestResults.js`](./scripts/ingestResults.js) can also be run
@@ -164,6 +166,7 @@ directly with Node from the repository root:
 ```bash
 node scripts/ingestBoostrap.js
 node scripts/ingestResults.js
+node scripts/ingestPricing.js
 ```
 
 Ingestion scripts authenticate as a PocketBase superuser using
@@ -175,13 +178,17 @@ set `NEXT_PUBLIC_POCKETBASE_URL` in the script's environment to its HTTPS URL.
 `ingestBoostrap.js` only refreshes the player and team bootstrap data.
 `ingestResults.js` updates match stats through the latest finished gameweek
 without clearing existing records. Use the `ingest:season` command when you
-want a clean season reload.
+want a clean season reload. `ingestPricing.js` independently refreshes current
+FPL price projections for existing players; it does not store historical
+snapshots and only writes player records when price values change.
 
 For production, use the manual **Ingest FPL data** workflow in the GitHub
 Actions tab. Configure the repository variable `NEXT_PUBLIC_POCKETBASE_URL`
 and the repository secrets `PB_SUPERUSER_EMAIL` and `PB_SUPERUSER_PASSWORD`.
-The workflow runs both standalone scripts sequentially and only runs from
-`main`.
+The workflow runs the bootstrap, match-stat, and pricing scripts sequentially
+and only runs from `main`. The separate **Ingest FPL pricing** workflow runs
+every 15 minutes and can also be started manually; both workflows share
+concurrency protection to avoid overlapping PocketBase writes.
 
 ## Development commands
 

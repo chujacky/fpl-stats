@@ -6,6 +6,9 @@ async function ingestBootstrap() {
     await authenticatePocketBaseSuperuser();
 
     const res = await fetch("https://fantasy.premierleague.com/api/bootstrap-static/");
+    if (!res.ok) {
+        throw new Error(`FPL bootstrap request failed: ${res.status}`);
+    }
     const data = await res.json();
 
     // Ingest players

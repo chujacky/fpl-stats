@@ -1,0 +1,614 @@
+.page {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem;
+  color: var(--foreground);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  color: var(--muted-foreground);
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.navLink {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  border-color: var(--primary);
+  color: var(--foreground);
+}
+
+.updatePanel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.9rem 2rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.updateItem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+
+.updateItem svg {
+  flex: 0 0 auto;
+  color: var(--primary);
+}
+
+.updateItem strong {
+  margin-right: 0.25rem;
+  color: var(--foreground);
+}
+
+.sourceLabel {
+  margin-left: 0.55rem;
+  color: var(--muted-foreground);
+}
+
+.liveDot {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #65d4ad;
+  box-shadow: 0 0 0 4px rgb(101 212 173 / 12%);
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 2rem;
+}
+
+.summaryCard {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 6rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.summaryIcon {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: var(--muted);
+}
+
+.summaryIcon span {
+  font-size: 0.6rem;
+  font-weight: 800;
+}
+
+.summaryCard p {
+  margin: 0 0 0.1rem;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+}
+
+.summaryCard strong {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.riseCard .summaryIcon,
+.riseCard strong {
+  color: #55cda3;
+}
+
+.fallCard .summaryIcon,
+.fallCard strong {
+  color: #ff7b83;
+}
+
+.nearCard .summaryIcon,
+.nearCard strong {
+  color: #f2b85f;
+}
+
+.trackerSection {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 1rem;
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.sectionHeading p {
+  margin: 0.3rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.likelihoodToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--foreground);
+  cursor: pointer;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.likelihoodToggle input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #55cda3;
+}
+
+.likelihoodToggle small {
+  color: var(--muted-foreground);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 88%, var(--muted));
+}
+
+.tabs {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.tabs button {
+  padding: 0.48rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.tabs button:hover {
+  color: var(--foreground);
+}
+
+.tabs .activeTab {
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.searchBox {
+  display: flex;
+  width: min(100%, 19rem);
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.searchBox input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table thead th {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  background: color-mix(in srgb, var(--card) 88%, var(--muted));
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--card) 80%, var(--muted));
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.paginationSummary {
+  white-space: nowrap;
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+.paginationControls button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.paginationControls button:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.paginationControls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.table tbody th {
+  min-width: 150px;
+  font-weight: 600;
+}
+
+.playerName {
+  color: var(--foreground);
+  font-size: 0.9rem;
+}
+
+.playerMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.statusTag {
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.numericCell {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rise {
+  --signal-color: #55cda3;
+  color: #55cda3;
+}
+
+.fall {
+  --signal-color: #ff7b83;
+  color: #ff7b83;
+}
+
+.steady {
+  --signal-color: #aab6c4;
+  color: #aab6c4;
+}
+
+.progressCell {
+  min-width: 260px;
+}
+
+.progressLabels,
+.thresholdCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.65rem;
+  color: var(--muted-foreground);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.progressLabels {
+  margin-bottom: 0.25rem;
+  color: var(--foreground);
+}
+
+.progressTrack {
+  position: relative;
+  height: 0.48rem;
+  overflow: visible;
+  border-radius: 999px;
+  background: var(--muted);
+}
+
+.progressFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: var(--signal-color);
+  opacity: 0.7;
+}
+
+.thresholdMark {
+  position: absolute;
+  z-index: 1;
+  top: -0.22rem;
+  bottom: -0.22rem;
+  left: 83.333%;
+  border-left: 1px dashed var(--foreground);
+  opacity: 0.6;
+}
+
+.projectionMark {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--signal-color);
+  border-radius: 50%;
+  background: var(--card);
+  transform: translate(-50%, -50%);
+}
+
+.thresholdCaption {
+  margin-top: 0.25rem;
+  font-size: 0.62rem;
+}
+
+.likelihoodBadge {
+  display: inline-block;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mutedRow {
+  opacity: 0.55;
+}
+
+.message,
+.warning {
+  margin: 0;
+  padding: 1.3rem;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.error {
+  color: var(--destructive);
+}
+
+.warning {
+  padding-bottom: 0;
+}
+
+.emptyState {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.emptyState h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.emptyState p {
+  max-width: 34rem;
+  margin: 0.55rem auto 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.mobileHint {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding-top: 1.25rem;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .summaryGrid {
+    gap: 0.55rem;
+  }
+
+  .summaryCard {
+    min-height: 5rem;
+    gap: 0.55rem;
+    padding: 0.7rem;
+  }
+
+  .summaryIcon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .summaryCard p {
+    font-size: 0.72rem;
+  }
+
+  .summaryCard strong {
+    font-size: 1.25rem;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .mobileHint {
+    display: block;
+    margin: 0;
+    padding: 0.6rem 1rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryCard {
+    min-height: auto;
+  }
+
+  .updatePanel {
+    flex-direction: column;
+  }
+
+  .sourceLabel {
+    display: block;
+    margin: 0.15rem 0 0;
+  }
+
+  .pagination {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.72rem;
+  }
+
+  .paginationControls {
+    gap: 0.35rem;
+  }
+}

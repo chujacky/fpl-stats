@@ -129,6 +129,9 @@ export default function PlayersTable() {
                 <Link href="/compare" className="button compare-nav-link">
                     Compare players
                 </Link>
+                <Link href="/price-tracker" className="button compare-nav-link">
+                    Price changes
+                </Link>
             </div>
 
             {/* FILTERS */}

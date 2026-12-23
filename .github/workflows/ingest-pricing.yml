@@ -1,0 +1,46 @@
+name: Ingest FPL pricing
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-pocketbase-ingestion
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_PUBLIC_POCKETBASE_URL: ${{ vars.NEXT_PUBLIC_POCKETBASE_URL }}
+      PB_SUPERUSER_EMAIL: ${{ secrets.PB_SUPERUSER_EMAIL }}
+      PB_SUPERUSER_PASSWORD: ${{ secrets.PB_SUPERUSER_PASSWORD }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate PocketBase configuration
+        shell: bash
+        run: |
+          if [[ -z "$NEXT_PUBLIC_POCKETBASE_URL" || "$NEXT_PUBLIC_POCKETBASE_URL" != https://* ]]; then
+            echo "::error::Set the repository variable NEXT_PUBLIC_POCKETBASE_URL to the public HTTPS PocketBase URL."
+            exit 1
+          fi
+          if [[ -z "$PB_SUPERUSER_EMAIL" || -z "$PB_SUPERUSER_PASSWORD" ]]; then
+            echo "::error::Set the PB_SUPERUSER_EMAIL and PB_SUPERUSER_PASSWORD repository secrets."
+            exit 1
+          fi
+
+      - name: Update player price data
+        run: node scripts/ingestPricing.js
