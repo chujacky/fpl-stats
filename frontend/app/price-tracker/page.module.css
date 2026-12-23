@@ -260,6 +260,15 @@
   text-align: left;
 }
 
+.desktopOnly {
+  display: inline;
+}
+
+.mobileOnly,
+.mobileProjected {
+  display: none;
+}
+
 .table th,
 .table td {
   padding: 0.55rem 0.85rem;
@@ -491,10 +500,6 @@
   line-height: 1.6;
 }
 
-.mobileHint {
-  display: none;
-}
-
 @media (max-width: 700px) {
   .page {
     padding-top: 1.25rem;
@@ -543,12 +548,88 @@
     width: 100%;
   }
 
-  .mobileHint {
+  .table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.42rem 0.2rem;
+  }
+
+  .table thead th {
+    padding: 0.55rem 0.2rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .table th:nth-child(1),
+  .table td:nth-child(1) {
+    width: 31%;
+  }
+
+  .table th:nth-child(2),
+  .table td:nth-child(2) {
+    width: 17%;
+  }
+
+  .table th:nth-child(3),
+  .table td:nth-child(3) {
+    width: 23%;
+  }
+
+  .table th:nth-child(4),
+  .table td:nth-child(4) {
+    width: 29%;
+  }
+
+  .table tbody th {
+    min-width: 0;
+  }
+
+  .playerName {
+    font-size: 0.7rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .playerMeta,
+  .desktopProgress,
+  .desktopOnly {
+    display: none;
+  }
+
+  .mobileOnly {
+    display: inline;
+  }
+
+  .mobileProjected {
     display: block;
-    margin: 0;
-    padding: 0.6rem 1rem;
-    color: var(--muted-foreground);
-    font-size: 0.75rem;
+    font-size: 0.62rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .numericCell {
+    font-size: 0.64rem;
+    text-align: center;
+  }
+
+  .likelihoodBadge {
+    display: block;
+    padding: 0.18rem 0.2rem;
+    font-size: 0.58rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .tableWrap {
+    overflow-x: hidden;
   }
 }
 

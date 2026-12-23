@@ -200,7 +200,7 @@ export default function PriceTrackerPage() {
     const [error, setError] = useState("");
     const [teamError, setTeamError] = useState("");
     const [directionFilter, setDirectionFilter] = useState("all");
-    const [highLikelihoodOnly, setHighLikelihoodOnly] = useState(false);
+    const [predictedOnly, setPredictedOnly] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
 
@@ -278,7 +278,7 @@ export default function PriceTrackerPage() {
         return players
             .filter((player) => {
                 const direction = getDirection(player);
-                const likelihood = Math.abs(toNumber(player.price_change_likelihood) ?? 0);
+                const likelihood = toNumber(player.price_change_likelihood);
                 const searchMatches = !query || [
                     player.web_name,
                     player.first_name,
@@ -288,7 +288,7 @@ export default function PriceTrackerPage() {
 
                 return (
                     (directionFilter === "all" || direction === directionFilter) &&
-                    (!highLikelihoodOnly || likelihood >= HIGH_LIKELIHOOD_SCORE) &&
+                    (!predictedOnly || (likelihood !== null && likelihood !== 0)) &&
                     searchMatches
                 );
             })
@@ -297,7 +297,7 @@ export default function PriceTrackerPage() {
                 const right = Math.abs(toNumber(b.price_change_projected_percent) ?? 0);
                 return right - left;
             });
-    }, [players, directionFilter, highLikelihoodOnly, searchTerm, teamsMap]);
+    }, [players, directionFilter, predictedOnly, searchTerm, teamsMap]);
 
     const totalPages = Math.max(1, Math.ceil(filteredPlayers.length / PAGE_SIZE));
     const pageStart = (currentPage - 1) * PAGE_SIZE;
@@ -357,18 +357,17 @@ export default function PriceTrackerPage() {
                 <div className={styles.sectionHeading}>
                     <div>
                         <h2>Player price tracker</h2>
-                        <p>Likelihood is the signed FPL score, from −5 (fall) to +5 (rise).</p>
                     </div>
                     <label className={styles.likelihoodToggle}>
                         <input
                             type="checkbox"
-                            checked={highLikelihoodOnly}
+                            checked={predictedOnly}
                             onChange={(event) => {
-                                setHighLikelihoodOnly(event.target.checked);
+                                setPredictedOnly(event.target.checked);
                                 setCurrentPage(1);
                             }}
                         />
-                        <span>High likelihood only <small>(4/5+)</small></span>
+                        <span>Predicted to rise/fall</span>
                     </label>
                 </div>
 
@@ -425,14 +424,16 @@ export default function PriceTrackerPage() {
                     <p className={styles.message}>No players match these filters.</p>
                 ) : (
                     <>
-                        <p className={styles.mobileHint}>Scroll horizontally to see all price stats.</p>
                         <div className={styles.tableWrap}>
                             <table className={styles.table}>
                                 <thead>
                                     <tr>
                                         <th scope="col">Player</th>
                                         <th scope="col">Price</th>
-                                        <th scope="col">Progress</th>
+                                        <th scope="col">
+                                            <span className={styles.desktopOnly}>Progress</span>
+                                            <span className={styles.mobileOnly}>Projected</span>
+                                        </th>
                                         <th scope="col">Likelihood</th>
                                     </tr>
                                 </thead>
@@ -459,7 +460,12 @@ export default function PriceTrackerPage() {
                                                 </th>
                                                 <td className={styles.numericCell}>{formatPrice(player.now_cost)}</td>
                                                 <td>
-                                                    <PriceProgress player={player} direction={direction} />
+                                                    <div className={styles.desktopProgress}>
+                                                        <PriceProgress player={player} direction={direction} />
+                                                    </div>
+                                                    <span className={styles.mobileProjected}>
+                                                        {formatPercent(player.price_change_projected_percent)}
+                                                    </span>
                                                 </td>
                                                 <td>
                                                     <span className={`${styles.likelihoodBadge} ${styles[direction]}`}>
