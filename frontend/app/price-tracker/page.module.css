@@ -8,18 +8,8 @@
 .header {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
   gap: 1.5rem;
   margin-bottom: 1.5rem;
-}
-
-.eyebrow {
-  margin: 0 0 0.25rem;
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .title {
@@ -32,29 +22,6 @@
 .subtitle {
   margin: 0.4rem 0 0;
   color: var(--muted-foreground);
-}
-
-.navigation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.navLink {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--card);
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.navLink:hover,
-.navLink:focus-visible {
-  border-color: var(--primary);
-  color: var(--foreground);
 }
 
 .updatePanel {

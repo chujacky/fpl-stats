@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
     ArrowDownRight,
@@ -309,16 +308,11 @@ export default function PriceTrackerPage() {
         <main className={styles.page}>
             <header className={styles.header}>
                 <div>
-                    <p className={styles.eyebrow}>FPL dashboard</p>
                     <h1 className={styles.title}>Price changes</h1>
                     <p className={styles.subtitle}>
                         Track player progress and the official FPL price projections.
                     </p>
                 </div>
-                <nav className={styles.navigation} aria-label="Dashboard pages">
-                    <Link href="/" className={styles.navLink}>Players</Link>
-                    <Link href="/compare" className={styles.navLink}>Compare</Link>
-                </nav>
             </header>
 
             <section className={styles.updatePanel} aria-label="Price update schedule">

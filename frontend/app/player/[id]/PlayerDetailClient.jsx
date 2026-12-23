@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Grid } from "gridjs-react";
 import { pb } from "@/lib/pb";
@@ -109,14 +108,12 @@ export default function PlayerDetailClient() {
     if (!player) {
         return (
             <div className="container p-5 player-page-container">
-                <Link href="/" className="button player-back-link">Back to players</Link>
                 <div className="player-page-loading">Loading player...</div>
             </div>
         );
     }
     return (
         <div className="container p-5 player-page-container">
-            <Link href="/" className="button player-back-link">Back to players</Link>
             <header className="player-page-summary">
                 <h1 className="title is-3 has-text-info">{player.web_name}</h1>
                 <p>

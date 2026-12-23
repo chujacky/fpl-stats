@@ -3,7 +3,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Grid, _ } from "gridjs-react";
-import Link from "next/link";
 import { pb } from "@/lib/pb";
 import { getTeamsMap } from "@/lib/pbHelpers";
 
@@ -124,15 +123,7 @@ export default function PlayersTable() {
 
     return (
         <div className="container p-5">
-            <div className="players-page-heading">
-                <h1 className="title is-3 has-text-info">FPL Players</h1>
-                <Link href="/compare" className="button compare-nav-link">
-                    Compare players
-                </Link>
-                <Link href="/price-tracker" className="button compare-nav-link">
-                    Price changes
-                </Link>
-            </div>
+            <h1 className="title is-3 has-text-info players-page-title">FPL Players</h1>
 
             {/* FILTERS */}
             <div className="player-filters">

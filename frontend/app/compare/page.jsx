@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { getTeamsMap } from "@/lib/pbHelpers";
 import { pb } from "@/lib/pb";
@@ -122,7 +121,6 @@ export default function ComparePlayersPage() {
 
     return (
         <main className="container p-5 compare-page">
-            <Link href="/" className="button player-back-link">Back to players</Link>
             <h1 className="title is-3 has-text-info">Compare players</h1>
             <p className="compare-description">
                 Search and select 2 or 3 players to compare their season stats.
