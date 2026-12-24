@@ -200,7 +200,6 @@ export default function PriceTrackerPage() {
     const [error, setError] = useState("");
     const [teamError, setTeamError] = useState("");
     const [directionFilter, setDirectionFilter] = useState("all");
-    const [predictedOnly, setPredictedOnly] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [currentPage, setCurrentPage] = useState(1);
 
@@ -278,7 +277,6 @@ export default function PriceTrackerPage() {
         return players
             .filter((player) => {
                 const direction = getDirection(player);
-                const likelihood = toNumber(player.price_change_likelihood);
                 const searchMatches = !query || [
                     player.web_name,
                     player.first_name,
@@ -288,7 +286,6 @@ export default function PriceTrackerPage() {
 
                 return (
                     (directionFilter === "all" || direction === directionFilter) &&
-                    (!predictedOnly || (likelihood !== null && likelihood !== 0)) &&
                     searchMatches
                 );
             })
@@ -297,7 +294,7 @@ export default function PriceTrackerPage() {
                 const right = Math.abs(toNumber(b.price_change_projected_percent) ?? 0);
                 return right - left;
             });
-    }, [players, directionFilter, predictedOnly, searchTerm, teamsMap]);
+    }, [players, directionFilter, searchTerm, teamsMap]);
 
     const totalPages = Math.max(1, Math.ceil(filteredPlayers.length / PAGE_SIZE));
     const pageStart = (currentPage - 1) * PAGE_SIZE;
@@ -358,17 +355,6 @@ export default function PriceTrackerPage() {
                     <div>
                         <h2>Player price tracker</h2>
                     </div>
-                    <label className={styles.likelihoodToggle}>
-                        <input
-                            type="checkbox"
-                            checked={predictedOnly}
-                            onChange={(event) => {
-                                setPredictedOnly(event.target.checked);
-                                setCurrentPage(1);
-                            }}
-                        />
-                        <span>Predicted to rise/fall</span>
-                    </label>
                 </div>
 
                 <div className={styles.toolbar}>

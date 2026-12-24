@@ -154,26 +154,6 @@
   font-size: 0.8rem;
 }
 
-.likelihoodToggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--foreground);
-  cursor: pointer;
-  font-size: 0.82rem;
-  white-space: nowrap;
-}
-
-.likelihoodToggle input {
-  width: 1rem;
-  height: 1rem;
-  accent-color: #55cda3;
-}
-
-.likelihoodToggle small {
-  color: var(--muted-foreground);
-}
-
 .toolbar {
   display: flex;
   align-items: center;
@@ -556,6 +536,16 @@
   .table th,
   .table td {
     padding: 0.42rem 0.2rem;
+  }
+
+  .table th:first-child,
+  .table td:first-child {
+    padding-left: 0.5rem;
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: 0.5rem;
   }
 
   .table thead th {

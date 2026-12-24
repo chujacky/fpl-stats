@@ -144,6 +144,10 @@ html.dark {
 
   body {
     @apply bg-background text-foreground;
+    display: flex;
+    min-height: 100vh;
+    min-height: 100dvh;
+    flex-direction: column;
   }
 }
 
@@ -386,11 +390,17 @@ html.dark button.gridjs-sort {
 
 .compare-page .title {
   margin-bottom: 0.5rem;
+  font-size: clamp(1.3rem, 5vw, 1.75rem);
+}
+
+.compare-page {
+  flex: 1;
 }
 
 .compare-description,
 .compare-status {
   color: var(--muted-foreground);
+  font-size: clamp(0.82rem, 2.5vw, 1rem);
 }
 
 .compare-description {
@@ -522,11 +532,12 @@ html.dark button.gridjs-sort {
   border-collapse: collapse;
   background-color: var(--card);
   color: var(--foreground);
+  font-size: clamp(0.68rem, 2.8vw, 1rem);
 }
 
 .compare-table th,
 .compare-table td {
-  padding: 0.75rem 1rem;
+  padding: clamp(0.35rem, 2vw, 0.75rem) clamp(0.3rem, 2.2vw, 1rem);
   border: 1px solid var(--border);
   text-align: left;
   overflow-wrap: anywhere;
@@ -535,7 +546,7 @@ html.dark button.gridjs-sort {
 .compare-table thead th {
   background-color: #f9fafb;
   color: var(--muted-foreground);
-  font-size: 0.75rem;
+  font-size: clamp(0.58rem, 2.1vw, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.045em;
   text-transform: uppercase;
@@ -593,6 +604,10 @@ html.dark .compare-table tbody tr:hover td {
 .compare-player-name,
 .compare-player-detail {
   display: block;
+}
+
+.compare-player-detail {
+  font-size: clamp(0.6rem, 2vw, 0.8rem);
 }
 
 .container.p-5.player-page-container {
