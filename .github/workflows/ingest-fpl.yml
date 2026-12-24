@@ -2,6 +2,12 @@ name: Ingest FPL data
 
 on:
   workflow_dispatch:
+    inputs:
+      backfill_results:
+        description: Reprocess all finished gameweeks instead of only the latest
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -49,4 +55,6 @@ jobs:
         run: node scripts/ingestBoostrap.js
 
       - name: Update completed gameweek stats
+        env:
+          BACKFILL_RESULTS: ${{ inputs.backfill_results }}
         run: node scripts/ingestResults.js

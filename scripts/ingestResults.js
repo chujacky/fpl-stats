@@ -2,6 +2,21 @@ import { pb } from "../frontend/lib/pb.js";
 import { getLatestFinishedGameweek } from "./fplGameweeks.js";
 import { authenticatePocketBaseSuperuser } from "./authenticatePocketBaseSuperuser.js";
 
+const BACKFILL = process.argv.includes("--backfill") ||
+    process.env.BACKFILL_RESULTS === "true";
+
+function valuesEqual(left, right) {
+    if (Object.is(left, right)) {
+        return true;
+    }
+
+    if (typeof left === "number" && typeof right === "number") {
+        return Math.abs(left - right) < 0.0005;
+    }
+
+    return (left === "" || left == null) && (right === "" || right == null);
+}
+
 // Upsert function using composite unique index (player + fixture_id)
 async function upsertMatchStat(data) {
     let existing;
@@ -16,6 +31,14 @@ async function upsertMatchStat(data) {
 
         await pb.collection("player_match_stats").create(data);
         console.log("Created:", data.player, "fixture:", data.fixture_id);
+        return;
+    }
+
+    const changed = Object.entries(data).some(
+        ([field, value]) => !valuesEqual(existing[field], value)
+    );
+    if (!changed) {
+        console.log("Unchanged:", data.player, "fixture:", data.fixture_id);
         return;
     }
 
@@ -37,7 +60,13 @@ async function ingest() {
         }
         const bootstrap = await bootstrapResponse.json();
         const latestFinishedGameweek = getLatestFinishedGameweek(bootstrap.events);
-        console.log(`Updating completed gameweeks through GW ${latestFinishedGameweek}`);
+        const gameweeks = BACKFILL
+            ? Array.from({ length: latestFinishedGameweek }, (_, index) => index + 1)
+            : [latestFinishedGameweek];
+
+        console.log(BACKFILL
+            ? `Backfilling completed gameweeks through GW ${latestFinishedGameweek}`
+            : `Updating latest finished gameweek: GW ${latestFinishedGameweek}`);
 
         const players = await pb.collection("players").getFullList();
         const fplToPbMap = {};
@@ -45,7 +74,7 @@ async function ingest() {
             fplToPbMap[p.player_id] = p.id; // player_id is FPL ID in PB
         });
 
-        for (let gw = 1; gw <= latestFinishedGameweek; gw++) {
+        for (const gw of gameweeks) {
             console.log(`\n--- Gameweek ${gw} ---`);
 
             // Fetch live stats for GW
