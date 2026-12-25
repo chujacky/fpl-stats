@@ -106,7 +106,7 @@ export default function ComparePlayersPage() {
     function addPlayer(player) {
         setSelectedPlayers((current) =>
             current.length < MAX_PLAYERS &&
-            !current.some((selected) => selected.player_id === player.player_id)
+                !current.some((selected) => selected.player_id === player.player_id)
                 ? [...current, player]
                 : current
         );
@@ -121,7 +121,7 @@ export default function ComparePlayersPage() {
 
     return (
         <main className="app-page compare-page">
-            <h1 className="app-page-title">Compare players</h1>
+            <h1 className="app-page-title">Compare Players</h1>
             <p className="compare-description">
                 Search and select 2 or 3 players to compare their season stats.
             </p>

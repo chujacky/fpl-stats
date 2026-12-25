@@ -358,6 +358,12 @@
   white-space: nowrap;
 }
 
+.unlikely {
+  border-color: #64748b;
+  background: #64748b;
+  color: #fff;
+}
+
 .mutedRow {
   opacity: 0.55;
 }
@@ -445,6 +451,16 @@
     table-layout: fixed;
   }
 
+  .table th:nth-child(4),
+  .table td:nth-child(4) {
+    display: none;
+  }
+
+  .table th:nth-child(2),
+  .table td:nth-child(2) {
+    display: none;
+  }
+
   .table th,
   .table td {
     padding: 0.42rem 0.2rem;
@@ -469,27 +485,17 @@
 
   .table th:nth-child(1),
   .table td:nth-child(1) {
-    width: 22%;
-  }
-
-  .table th:nth-child(2),
-  .table td:nth-child(2) {
-    width: 14%;
+    width: 35%;
   }
 
   .table th:nth-child(3),
   .table td:nth-child(3) {
-    width: 17%;
-  }
-
-  .table th:nth-child(4),
-  .table td:nth-child(4) {
-    width: 19%;
+    width: 25%;
   }
 
   .table th:nth-child(5),
   .table td:nth-child(5) {
-    width: 28%;
+    width: 40%;
   }
 
   .table tbody th {
@@ -497,7 +503,7 @@
   }
 
   .playerName {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     line-height: 1.15;
     overflow-wrap: anywhere;
   }
@@ -512,14 +518,14 @@
   }
 
   .numericCell {
-    font-size: 0.6rem;
+    font-size: 0.8rem;
     text-align: center;
   }
 
   .likelihoodBadge {
     display: block;
     padding: 0.18rem 0.2rem;
-    font-size: 0.58rem;
+    font-size: 0.7rem;
     line-height: 1.15;
     overflow-wrap: anywhere;
     text-align: center;

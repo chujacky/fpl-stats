@@ -46,11 +46,10 @@ function getLikelihoodLabel(player) {
     }
 
     const strength = Math.abs(likelihood);
-    let level = "Early signal";
     if (strength >= 4) {
-        level = "Very likely";
+        return `Likely to ${likelihood > 0 ? "rise" : "fall"}`;
     } else if (strength >= 2) {
-        level = "Possible";
+        return "Unlikely to change";
     }
 
     return `${level} to ${likelihood > 0 ? "rise" : "fall"}`;
@@ -147,7 +146,7 @@ function formatNextUpdate() {
         minute: "2-digit",
     }).format(nextUpdate);
 
-    return `${ukTime} UK · ${localTime} local`;
+    return `${localTime} local`;
 }
 
 export default function PriceTrackerPage() {
@@ -262,7 +261,7 @@ export default function PriceTrackerPage() {
         <main className="app-page">
             <header className={styles.header}>
                 <div>
-                    <h1 className="app-page-title">Price changes</h1>
+                    <h1 className="app-page-title">Price Changes</h1>
                     <p className={styles.subtitle}>
                         Track player progress and the official FPL price projections.
                     </p>
@@ -384,6 +383,7 @@ export default function PriceTrackerPage() {
                                 <tbody>
                                     {pagePlayers.map((player) => {
                                         const direction = getDirection(player);
+                                        const likelihoodLabel = getLikelihoodLabel(player);
                                         const locked = isLocked(player);
                                         const calibrating = player.price_change_calibrating === true;
 
@@ -410,8 +410,13 @@ export default function PriceTrackerPage() {
                                                     {formatPercent(player.price_change_projected_percent)}
                                                 </td>
                                                 <td>
-                                                    <span className={`${styles.likelihoodBadge} ${styles[direction]}`}>
-                                                        {getLikelihoodLabel(player)}
+                                                    <span
+                                                        className={`${styles.likelihoodBadge} ${likelihoodLabel === "Unlikely to change"
+                                                                ? styles.unlikely
+                                                                : styles[direction]
+                                                            }`}
+                                                    >
+                                                        {likelihoodLabel}
                                                     </span>
                                                 </td>
                                             </tr>
