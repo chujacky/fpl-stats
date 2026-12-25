@@ -94,6 +94,7 @@
 
 .summaryCard strong {
   font-size: 1.5rem;
+  font-family: var(--font-geist-mono);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -264,6 +265,7 @@
   border-top: 1px solid var(--border);
   color: var(--muted-foreground);
   font-size: 0.78rem;
+  font-family: var(--font-geist-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -328,6 +330,7 @@
 }
 
 .numericCell {
+  font-family: var(--font-geist-mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

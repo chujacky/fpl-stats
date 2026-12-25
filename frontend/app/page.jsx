@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Grid, _ } from "gridjs-react";
+import { h } from "gridjs";
+import { Grid } from "gridjs-react";
 import { pb } from "@/lib/pb";
 import { getTeamsMap } from "@/lib/pbHelpers";
 
@@ -184,15 +185,30 @@ export default function PlayersTable() {
             </div>
 
             {/* GRID */}
-            <div className="players-grid" data-sort-column={selectedSortColumn.index + 1}>
+            <div className="players-grid" data-sort-column={selectedSortColumn.index - 1}>
                 <Grid
                     ref={gridRef}
                     data={rows}
                     columns={[
-                        "Name",
-                        "Team",
-                        "Pos",
-                        "Cost",
+                        {
+                            name: "Name",
+                            formatter: (name, row) => h(
+                                "div",
+                                { className: "player-name-cell" },
+                                h("span", { className: "player-name-main" }, name),
+                                h(
+                                    "span",
+                                    { className: "player-name-meta" },
+                                    `${row.cells[1].data} · ${row.cells[2].data}`
+                                )
+                            ),
+                        },
+                        { name: "Team", hidden: true },
+                        { name: "Pos", hidden: true },
+                        {
+                            name: "Cost",
+                            formatter: (cost) => `£${Number(cost).toFixed(1)}`,
+                        },
                         "G",
                         "A",
                         "Points",
@@ -206,9 +222,17 @@ export default function PlayersTable() {
                     ]}
                     search={true}
                     sort={false}
+                    language={{
+                        search: {
+                            placeholder: "Find a player",
+                        },
+                        noRecordsFound: loading
+                            ? "Loading players..."
+                            : "No matching records found",
+                    }}
                     pagination={{
                         enabled: true,
-                        limit: 10,
+                        limit: 20,
                     }}
                     className={{
                         td: "players-grid-cell",

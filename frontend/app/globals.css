@@ -166,37 +166,52 @@ html.dark body {
 
 .players-grid .gridjs-th,
 .players-grid .gridjs-td {
-  width: calc(100% / 13);
+  width: calc(100% / 11);
 }
 
 .players-grid .gridjs-th:nth-child(1),
 .players-grid .gridjs-td:nth-child(1) {
-  width: 18%;
+  width: 22%;
 }
 
-.players-grid .gridjs-th:nth-child(2),
-.players-grid .gridjs-td:nth-child(2) {
-  width: 8%;
+.players-grid .gridjs-th:nth-child(n + 2),
+.players-grid .gridjs-td:nth-child(n + 2) {
+  width: 7.8%;
 }
 
-.players-grid .gridjs-th:nth-child(3),
-.players-grid .gridjs-td:nth-child(3) {
-  width: 6%;
-}
-
-.players-grid .gridjs-th:nth-child(n + 4):nth-child(-n + 13),
-.players-grid .gridjs-td:nth-child(n + 4):nth-child(-n + 13) {
-  width: 6.8%;
-}
-
-.players-grid .gridjs-th:nth-child(2),
-.players-grid .gridjs-th:nth-child(3),
-.players-grid .gridjs-th:nth-child(n + 4):nth-child(-n + 13) {
+.players-grid .gridjs-th:nth-child(n + 2):nth-child(-n + 11) {
   font-size: 0.82rem;
 }
 
 .players-grid .players-grid-cell {
-  font-size: clamp(0.68rem, 1.1vw, 0.82rem);
+  font-size: clamp(0.68rem, 1.25vw, 1rem);
+  font-weight: 400;
+}
+
+.players-grid .players-grid-cell:first-child {
+  font-weight: 600;
+}
+
+.players-grid .player-name-cell {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.players-grid .player-name-main {
+  color: var(--foreground);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.players-grid .player-name-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
   font-weight: 400;
 }
 
@@ -256,8 +271,9 @@ html.dark td.gridjs-td {
   transition: background-color 140ms ease;
 }
 
-html.dark .players-grid .gridjs-td:nth-child(n + 4):nth-child(-n + 13),
-html.dark .players-grid .gridjs-th:nth-child(n + 4):nth-child(-n + 13) {
+html.dark .players-grid .gridjs-td:nth-child(n + 2):nth-child(-n + 11),
+html.dark .players-grid .gridjs-th:nth-child(n + 2):nth-child(-n + 11) {
+  font-family: var(--font-geist-mono);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -272,6 +288,7 @@ html.dark .player-stats-grid .gridjs-td:first-child {
 }
 
 html.dark .player-stats-grid .gridjs-td {
+  font-family: var(--font-geist-mono);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -323,13 +340,13 @@ html.dark button.gridjs-sort {
 }
 
 .players-grid .gridjs-pagination .gridjs-summary {
-  font-size: 0.72rem;
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
 }
 
 .players-grid .gridjs-pagination .gridjs-pages button {
-  min-width: 1.6rem;
-  padding: 0.25rem 0.3rem;
-  font-size: 0.72rem;
+  min-width: clamp(1.6rem, 2vw, 2rem);
+  padding: clamp(0.25rem, 0.5vw, 0.4rem) clamp(0.3rem, 0.6vw, 0.45rem);
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
 }
 
 .app-page {
@@ -438,10 +455,13 @@ html.dark button.gridjs-sort {
   max-width: 36rem;
 }
 
-.compare-search-input {
+.compare-search-input,
+html.dark .players-grid .gridjs-search-input {
   border-color: var(--border);
+  border-radius: var(--radius-md);
   background-color: var(--card);
   color: var(--foreground);
+  font-size: 1rem;
 }
 
 .compare-suggestions {
@@ -472,7 +492,7 @@ html.dark button.gridjs-sort {
   text-align: left;
 }
 
-.compare-suggestion + .compare-suggestion {
+.compare-suggestion+.compare-suggestion {
   border-top: 1px solid var(--border);
 }
 
@@ -581,6 +601,12 @@ html.dark button.gridjs-sort {
   font-weight: 600;
 }
 
+.compare-table tbody td {
+  font-family: var(--font-geist-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
 .compare-table tbody th,
 .compare-table tbody td {
   background-color: var(--card);
@@ -597,8 +623,8 @@ html.dark button.gridjs-sort {
   background-color: #e7edf5;
 }
 
-.compare-table tbody tr + tr th,
-.compare-table tbody tr + tr td {
+.compare-table tbody tr+tr th,
+.compare-table tbody tr+tr td {
   border-top-width: 2px;
 }
 
@@ -625,13 +651,23 @@ html.dark .compare-table tbody tr:hover td {
   background-color: #20302f;
 }
 
-.compare-player-name,
-.compare-player-detail {
+.compare-player-name {
   display: block;
+  color: var(--foreground);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .compare-player-detail {
-  font-size: clamp(0.6rem, 2vw, 0.8rem);
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .player-filters {
@@ -641,7 +677,7 @@ html.dark .compare-table tbody tr:hover td {
   margin-bottom: 1rem;
 }
 
-.player-filters > div {
+.player-filters>div {
   min-width: 0;
 }
 
@@ -733,30 +769,28 @@ html.dark .compare-table tbody tr:hover td {
 
   .players-grid .gridjs-th:nth-child(1),
   .players-grid .gridjs-td:nth-child(1) {
-    width: 30%;
+    width: 60%;
   }
 
   .players-grid .gridjs-th:nth-child(2),
   .players-grid .gridjs-td:nth-child(2) {
-    width: 18%;
-  }
-
-  .players-grid .gridjs-th:nth-child(3),
-  .players-grid .gridjs-td:nth-child(3) {
-    width: 10%;
-  }
-
-  .players-grid .gridjs-th:nth-child(n + 4):nth-child(-n + 4),
-  .players-grid .gridjs-td:nth-child(n + 4):nth-child(-n + 4) {
     width: 20%;
   }
 
-  .players-grid .gridjs-th:nth-child(n + 5):nth-child(-n + 13),
-  .players-grid .gridjs-td:nth-child(n + 5):nth-child(-n + 13) {
+  .players-grid .gridjs-th:nth-child(n + 3):nth-child(-n + 11),
+  .players-grid .gridjs-td:nth-child(n + 3):nth-child(-n + 11) {
     display: none;
-    width: 22%;
+    width: 20%;
   }
 
+  .players-grid[data-sort-column="3"] .gridjs-th:nth-child(3),
+  .players-grid[data-sort-column="3"] .gridjs-td:nth-child(3),
+  .players-grid[data-sort-column="4"] .gridjs-th:nth-child(4),
+  .players-grid[data-sort-column="4"] .gridjs-td:nth-child(4),
+  .players-grid[data-sort-column="5"] .gridjs-th:nth-child(5),
+  .players-grid[data-sort-column="5"] .gridjs-td:nth-child(5),
+  .players-grid[data-sort-column="6"] .gridjs-th:nth-child(6),
+  .players-grid[data-sort-column="6"] .gridjs-td:nth-child(6),
   .players-grid[data-sort-column="7"] .gridjs-th:nth-child(7),
   .players-grid[data-sort-column="7"] .gridjs-td:nth-child(7),
   .players-grid[data-sort-column="8"] .gridjs-th:nth-child(8),
@@ -766,20 +800,16 @@ html.dark .compare-table tbody tr:hover td {
   .players-grid[data-sort-column="10"] .gridjs-th:nth-child(10),
   .players-grid[data-sort-column="10"] .gridjs-td:nth-child(10),
   .players-grid[data-sort-column="11"] .gridjs-th:nth-child(11),
-  .players-grid[data-sort-column="11"] .gridjs-td:nth-child(11),
-  .players-grid[data-sort-column="12"] .gridjs-th:nth-child(12),
-  .players-grid[data-sort-column="12"] .gridjs-td:nth-child(12),
-  .players-grid[data-sort-column="13"] .gridjs-th:nth-child(13),
-  .players-grid[data-sort-column="13"] .gridjs-td:nth-child(13) {
+  .players-grid[data-sort-column="11"] .gridjs-td:nth-child(11) {
     display: table-cell;
   }
 
-  .players-grid[data-sort-column="4"] .gridjs-th:nth-child(4),
-  .players-grid[data-sort-column="4"] .gridjs-td:nth-child(4) {
-    width: 42%;
+  .players-grid[data-sort-column="2"] .gridjs-th:nth-child(2),
+  .players-grid[data-sort-column="2"] .gridjs-td:nth-child(2) {
+    width: 62%;
   }
 
-  .players-grid .gridjs-th:nth-child(n + 4):nth-child(-n + 13) {
+  .players-grid .gridjs-th:nth-child(n + 2):nth-child(-n + 11) {
     font-size: 0.68rem;
   }
 
