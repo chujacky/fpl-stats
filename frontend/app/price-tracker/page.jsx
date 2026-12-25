@@ -41,18 +41,22 @@ function getLikelihoodLabel(player) {
         return "No forecast";
     }
 
+    if (likelihood >= 5) {
+        return "Very likely ▲";
+    }
+    if (likelihood === 4) {
+        return "Likely ▲";
+    }
+    if (likelihood === -4) {
+        return "Likely ▼";
+    }
+    if (likelihood <= -5) {
+        return "Very likely ▼";
+    }
     if (likelihood === 0) {
-        return "No strong signal";
+        return "No signal";
     }
-
-    const strength = Math.abs(likelihood);
-    if (strength >= 4) {
-        return `Likely to ${likelihood > 0 ? "rise" : "fall"}`;
-    } else if (strength >= 2) {
-        return "Unlikely to change";
-    }
-
-    return `${level} to ${likelihood > 0 ? "rise" : "fall"}`;
+    return "Unlikely";
 }
 
 function isLocked(player) {
@@ -411,9 +415,9 @@ export default function PriceTrackerPage() {
                                                 </td>
                                                 <td>
                                                     <span
-                                                        className={`${styles.likelihoodBadge} ${likelihoodLabel === "Unlikely to change"
-                                                                ? styles.unlikely
-                                                                : styles[direction]
+                                                        className={`${styles.likelihoodBadge} ${likelihoodLabel === "Unlikely"
+                                                            ? styles.unlikely
+                                                            : styles[direction]
                                                             }`}
                                                     >
                                                         {likelihoodLabel}

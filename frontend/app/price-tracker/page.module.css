@@ -451,11 +451,6 @@
     table-layout: fixed;
   }
 
-  .table th:nth-child(4),
-  .table td:nth-child(4) {
-    display: none;
-  }
-
   .table th:nth-child(2),
   .table td:nth-child(2) {
     display: none;
@@ -485,17 +480,22 @@
 
   .table th:nth-child(1),
   .table td:nth-child(1) {
-    width: 35%;
+    width: 32%;
   }
 
   .table th:nth-child(3),
   .table td:nth-child(3) {
-    width: 25%;
+    width: 18%;
+  }
+
+  .table th:nth-child(4),
+  .table td:nth-child(4) {
+    width: 18%;
   }
 
   .table th:nth-child(5),
   .table td:nth-child(5) {
-    width: 40%;
+    width: 32%;
   }
 
   .table tbody th {
@@ -527,9 +527,8 @@
     padding: 0.18rem 0.2rem;
     font-size: 0.7rem;
     line-height: 1.15;
-    overflow-wrap: anywhere;
     text-align: center;
-    white-space: normal;
+    white-space: nowrap;
   }
 
   .tableWrap {
