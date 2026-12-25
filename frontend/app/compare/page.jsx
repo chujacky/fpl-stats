@@ -120,8 +120,8 @@ export default function ComparePlayersPage() {
     }
 
     return (
-        <main className="container p-5 compare-page">
-            <h1 className="title is-3 has-text-info">Compare players</h1>
+        <main className="app-page compare-page">
+            <h1 className="app-page-title">Compare players</h1>
             <p className="compare-description">
                 Search and select 2 or 3 players to compare their season stats.
             </p>
@@ -166,7 +166,7 @@ export default function ComparePlayersPage() {
 
             {selectedPlayers.length > 0 && (
                 <div className="compare-selected">
-                    <h2 className="compare-section-title">Selected players ({selectedPlayers.length}/{MAX_PLAYERS})</h2>
+                    <h2 className="app-section-title compare-section-title">Selected players ({selectedPlayers.length}/{MAX_PLAYERS})</h2>
                     <ul className="compare-selected-list">
                         {selectedPlayers.map((player) => (
                             <li className="compare-selected-item" key={player.player_id}>

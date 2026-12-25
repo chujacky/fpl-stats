@@ -15,7 +15,6 @@ import styles from "./page.module.css";
 
 const HIGH_LIKELIHOOD_SCORE = 4;
 const PAGE_SIZE = 20;
-const PROGRESS_SCALE = 120;
 
 function toNumber(value) {
     if (value === null || value === undefined || value === "") {
@@ -151,48 +150,6 @@ function formatNextUpdate() {
     return `${ukTime} UK · ${localTime} local`;
 }
 
-function PriceProgress({ player, direction }) {
-    const current = toNumber(player.price_change_percent);
-    const projected = toNumber(player.price_change_projected_percent);
-    const currentWidth = current === null
-        ? 0
-        : Math.min(Math.abs(current), PROGRESS_SCALE) / PROGRESS_SCALE * 100;
-    const projectedPosition = projected === null
-        ? null
-        : Math.min(Math.abs(projected), PROGRESS_SCALE) / PROGRESS_SCALE * 100;
-
-    return (
-        <div className={styles.progressCell}>
-            <div className={styles.progressLabels}>
-                <span>{formatPercent(current)} now</span>
-                <span>{formatPercent(projected)} projected</span>
-            </div>
-            <div
-                className={`${styles.progressTrack} ${styles[direction]}`}
-                role="img"
-                aria-label={`Current progress ${formatPercent(current)}, projected ${formatPercent(projected)}`}
-            >
-                <span
-                    className={styles.progressFill}
-                    style={{ width: `${currentWidth}%` }}
-                />
-                <span className={styles.thresholdMark} title="100% price-change threshold" />
-                {projectedPosition !== null && (
-                    <span
-                        className={styles.projectionMark}
-                        style={{ left: `${projectedPosition}%` }}
-                        title={`Projected ${formatPercent(projected)}`}
-                    />
-                )}
-            </div>
-            <div className={styles.thresholdCaption}>
-                <span>0%</span>
-                <span>100% threshold</span>
-            </div>
-        </div>
-    );
-}
-
 export default function PriceTrackerPage() {
     const [players, setPlayers] = useState([]);
     const [teamsMap, setTeamsMap] = useState({});
@@ -302,10 +259,10 @@ export default function PriceTrackerPage() {
     const pagePlayers = filteredPlayers.slice(pageStart, pageEnd);
 
     return (
-        <main className={styles.page}>
+        <main className="app-page">
             <header className={styles.header}>
                 <div>
-                    <h1 className={styles.title}>Price changes</h1>
+                    <h1 className="app-page-title">Price changes</h1>
                     <p className={styles.subtitle}>
                         Track player progress and the official FPL price projections.
                     </p>
@@ -353,7 +310,7 @@ export default function PriceTrackerPage() {
             <section className={styles.trackerSection}>
                 <div className={styles.sectionHeading}>
                     <div>
-                        <h2>Player price tracker</h2>
+                        <h2 className="app-section-title">Player price tracker</h2>
                     </div>
                 </div>
 
@@ -416,9 +373,10 @@ export default function PriceTrackerPage() {
                                     <tr>
                                         <th scope="col">Player</th>
                                         <th scope="col">Price</th>
+                                        <th scope="col">Progress</th>
                                         <th scope="col">
-                                            <span className={styles.desktopOnly}>Progress</span>
-                                            <span className={styles.mobileOnly}>Projected</span>
+                                            <span className={styles.desktopOnly}>Predicted progress</span>
+                                            <span className={styles.mobileOnly}>Predicted</span>
                                         </th>
                                         <th scope="col">Likelihood</th>
                                     </tr>
@@ -445,13 +403,11 @@ export default function PriceTrackerPage() {
                                                     </div>
                                                 </th>
                                                 <td className={styles.numericCell}>{formatPrice(player.now_cost)}</td>
-                                                <td>
-                                                    <div className={styles.desktopProgress}>
-                                                        <PriceProgress player={player} direction={direction} />
-                                                    </div>
-                                                    <span className={styles.mobileProjected}>
-                                                        {formatPercent(player.price_change_projected_percent)}
-                                                    </span>
+                                                <td className={`${styles.numericCell} ${styles[direction]}`}>
+                                                    {formatPercent(player.price_change_percent)}
+                                                </td>
+                                                <td className={`${styles.numericCell} ${styles[direction]}`}>
+                                                    {formatPercent(player.price_change_projected_percent)}
                                                 </td>
                                                 <td>
                                                     <span className={`${styles.likelihoodBadge} ${styles[direction]}`}>

@@ -107,15 +107,15 @@ export default function PlayerDetailClient() {
 
     if (!player) {
         return (
-            <div className="container p-5 player-page-container">
+            <main className="app-page">
                 <div className="player-page-loading">Loading player...</div>
-            </div>
+            </main>
         );
     }
     return (
-        <div className="container p-5 player-page-container">
+        <main className="app-page">
             <header className="player-page-summary">
-                <h1 className="title is-3 has-text-info">{player.web_name}</h1>
+                <h1 className="app-page-title">{player.web_name}</h1>
                 <p>
                     Team: {teamsMap[player.team_id] || player.team_id} | Position: {["GK", "DEF", "MID", "FW"][player.position - 1]}
                 </p>
@@ -145,6 +145,6 @@ export default function PlayerDetailClient() {
                     loading={loading}
                 />
             </div>
-        </div>
+        </main>
     );
 }

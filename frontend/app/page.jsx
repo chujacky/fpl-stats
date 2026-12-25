@@ -122,8 +122,8 @@ export default function PlayersTable() {
 
 
     return (
-        <div className="container p-5">
-            <h1 className="title is-3 has-text-info players-page-title">FPL Players</h1>
+        <main className="app-page">
+            <h1 className="app-page-title players-page-title">FPL Players</h1>
 
             {/* FILTERS */}
             <div className="player-filters">
@@ -210,6 +210,9 @@ export default function PlayersTable() {
                         enabled: true,
                         limit: 10,
                     }}
+                    className={{
+                        td: "players-grid-cell",
+                    }}
                     style={{
                         td: {
                             padding: "10px"
@@ -221,6 +224,6 @@ export default function PlayersTable() {
                     resizable={true}
                 />
             </div>
-        </div>
+        </main>
     );
 }
