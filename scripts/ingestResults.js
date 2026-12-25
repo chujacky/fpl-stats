@@ -68,11 +68,39 @@ async function ingest() {
             ? `Backfilling completed gameweeks through GW ${latestFinishedGameweek}`
             : `Updating latest finished gameweek: GW ${latestFinishedGameweek}`);
 
+        const fixturesResponse = await fetch(
+            "https://fantasy.premierleague.com/api/fixtures/"
+        );
+        if (!fixturesResponse.ok) {
+            throw new Error(`Fixtures request failed: ${fixturesResponse.status}`);
+        }
+        const fixtures = await fixturesResponse.json();
+        const fixturesById = new Map(fixtures.map((fixture) => [fixture.id, fixture]));
+
         const players = await pb.collection("players").getFullList();
         const fplToPbMap = {};
+        const fplToTeamMap = {};
         players.forEach(p => {
             fplToPbMap[p.player_id] = p.id; // player_id is FPL ID in PB
+            fplToTeamMap[p.player_id] = p.team_id;
         });
+
+        const playerHistoryById = new Map();
+        async function getPlayerFixtureHistory(playerId) {
+            if (!playerHistoryById.has(playerId)) {
+                playerHistoryById.set(playerId, (async () => {
+                    const response = await fetch(
+                        `https://fantasy.premierleague.com/api/element-summary/${playerId}/`
+                    );
+                    if (!response.ok) {
+                        throw new Error(`Player history request failed: ${response.status}`);
+                    }
+                    const summary = await response.json();
+                    return new Map(summary.history.map((match) => [match.fixture, match]));
+                })());
+            }
+            return playerHistoryById.get(playerId);
+        }
 
         for (const gw of gameweeks) {
             console.log(`\n--- Gameweek ${gw} ---`);
@@ -91,9 +119,48 @@ async function ingest() {
                 }
 
                 for (const explain of player.explain) {
+                    const fixture = fixturesById.get(explain.fixture);
+                    const playerTeamId = fplToTeamMap[player.id];
+                    let opponentTeamId;
+                    let wasHome;
+                    if (fixture && playerTeamId != null) {
+                        if (fixture.team_h === playerTeamId) {
+                            opponentTeamId = fixture.team_a;
+                            wasHome = true;
+                        } else if (fixture.team_a === playerTeamId) {
+                            opponentTeamId = fixture.team_h;
+                            wasHome = false;
+                        }
+                    }
+
+                    if (opponentTeamId == null || wasHome === undefined) {
+                        try {
+                            const history = await getPlayerFixtureHistory(player.id);
+                            const historicalFixture = history.get(explain.fixture);
+                            if (
+                                historicalFixture?.opponent_team == null ||
+                                typeof historicalFixture.was_home !== "boolean"
+                            ) {
+                                console.warn(
+                                    `Skipping FPL player ${player.id}, fixture ${explain.fixture} — no historical opponent data`
+                                );
+                                continue;
+                            }
+                            opponentTeamId = historicalFixture.opponent_team;
+                            wasHome = historicalFixture.was_home;
+                        } catch (err) {
+                            console.warn(
+                                `Skipping FPL player ${player.id}, fixture ${explain.fixture} — unable to load history: ${err.message}`
+                            );
+                            continue;
+                        }
+                    }
+
                     const record = {
                         player: pbId,
                         fixture_id: explain.fixture,
+                        opponent_team_id: opponentTeamId,
+                        was_home: wasHome,
                         gameweek: gw,
                         minutes: stats.minutes ?? 0,
                         goals_scored: stats.goals_scored ?? 0,

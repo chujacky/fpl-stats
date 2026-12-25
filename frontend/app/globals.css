@@ -217,7 +217,7 @@ html.dark body {
 
 .player-stats-grid .gridjs-th,
 .player-stats-grid .gridjs-td {
-  width: calc(100% / 13);
+  width: calc(100% / 14);
 }
 
 .player-stats-grid .gridjs-th:nth-child(n + 2),
@@ -298,6 +298,52 @@ html.dark .gridjs-tbody .gridjs-tr:nth-child(even) .gridjs-td {
 }
 
 html.dark .gridjs-tbody .gridjs-tr:hover .gridjs-td {
+  background-color: #20302f;
+}
+
+.player-stats-grid .gridjs-th:first-child,
+.player-stats-grid .gridjs-td:first-child {
+  position: sticky;
+  left: 0;
+}
+
+.player-stats-grid .gridjs-th:nth-child(2),
+.player-stats-grid .gridjs-td:nth-child(2) {
+  position: sticky;
+  left: calc(100% / 14);
+}
+
+.player-stats-grid .gridjs-th:nth-child(-n + 2) {
+  z-index: 4;
+  background-color: #f9fafb;
+}
+
+.player-stats-grid .gridjs-td:nth-child(-n + 2) {
+  z-index: 2;
+  background-color: #fff;
+}
+
+.player-stats-grid .gridjs-tbody .gridjs-tr:nth-child(even) .gridjs-td:nth-child(-n + 2) {
+  background-color: #f3f6fa;
+}
+
+.player-stats-grid .gridjs-tbody .gridjs-tr:hover .gridjs-td:nth-child(-n + 2) {
+  background-color: #e7edf5;
+}
+
+html.dark .player-stats-grid .gridjs-th:nth-child(-n + 2) {
+  background-color: #192431;
+}
+
+html.dark .player-stats-grid .gridjs-td:nth-child(-n + 2) {
+  background-color: #121b25;
+}
+
+html.dark .player-stats-grid .gridjs-tbody .gridjs-tr:nth-child(even) .gridjs-td:nth-child(-n + 2) {
+  background-color: #17212c;
+}
+
+html.dark .player-stats-grid .gridjs-tbody .gridjs-tr:hover .gridjs-td:nth-child(-n + 2) {
   background-color: #20302f;
 }
 
@@ -755,7 +801,7 @@ html.dark .compare-table tbody tr:hover td {
   }
 
   .player-stats-grid .gridjs-table {
-    min-width: 800px;
+    min-width: 860px;
   }
 
   .players-grid .gridjs-table {

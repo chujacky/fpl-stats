@@ -62,32 +62,37 @@ export default function PlayerDetailClient() {
                     sort: "-gameweek",
                 });
 
-                const weeklyRows = matchStats.map((m) => [
-                    m.gameweek,
-                    m.minutes,
-                    m.goals_scored,
-                    m.assists,
-                    m.clean_sheets,
-                    m.goals_conceded,
-                    m.bonus,
-                    m.yellow_cards,
-                    m.red_cards,
-                    m.saves,
-                    m.expected_goals,
-                    m.expected_assists,
-                    m.defensive_contribution,
-                ]);
+                const weeklyRows = matchStats.map((m) => {
+                    const opponent = teamsMap[m.opponent_team_id];
+                    return [
+                        m.gameweek,
+                        opponent ? `${opponent} (${m.was_home ? "H" : "A"})` : "—",
+                        m.minutes,
+                        m.goals_scored,
+                        m.assists,
+                        m.clean_sheets,
+                        m.goals_conceded,
+                        m.bonus,
+                        m.yellow_cards,
+                        m.red_cards,
+                        m.saves,
+                        m.expected_goals,
+                        m.expected_assists,
+                        m.defensive_contribution,
+                    ];
+                });
 
                 const totals = weeklyRows.reduce(
                     (sums, row) =>
                         sums.map((sum, index) => {
-                            const value = Number(row[index + 1]);
+                            const value = Number(row[index + 2]);
                             return sum + (Number.isFinite(value) ? value : 0);
                         }),
                     Array(12).fill(0)
                 );
                 const totalRow = [
                     "Total",
+                    "",
                     ...totals.map((total, index) =>
                         index === 9 || index === 10 ? total.toFixed(2) : total
                     ),
@@ -127,6 +132,7 @@ export default function PlayerDetailClient() {
                     data={rows}
                     columns={[
                         "GW",
+                        "Opponent",
                         "min",
                         "G",
                         "A",
