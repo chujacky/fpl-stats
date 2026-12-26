@@ -8,7 +8,7 @@ import { pb } from "@/lib/pb";
 import { getTeamsMap } from "@/lib/pbHelpers";
 
 const SORT_COLUMNS = [
-    { key: "cost", label: "Cost", index: 3, numeric: true },
+    { key: "cost", label: "Price", index: 3, numeric: true },
     { key: "form", label: "Form", index: 4, numeric: true },
     { key: "points", label: "Points", index: 5, numeric: true },
     { key: "goals", label: "Goals", index: 6, numeric: true },
@@ -208,7 +208,7 @@ export default function PlayersTable() {
                         { name: "Team", hidden: true },
                         { name: "Pos", hidden: true },
                         {
-                            name: "Cost",
+                            name: "Price",
                             formatter: (cost) => `£${Number(cost).toFixed(1)}`,
                         },
                         "Form",
