@@ -775,58 +775,18 @@ html.dark .compare-table tbody tr:hover td {
   }
 
   .players-grid .gridjs-table {
-    min-width: 0;
-  }
-
-  .players-grid .gridjs-th,
-  .players-grid .gridjs-td {
-    width: auto;
+    min-width: 820px;
   }
 
   .players-grid .gridjs-th:nth-child(1),
   .players-grid .gridjs-td:nth-child(1) {
-    width: 60%;
+    width: 180px;
   }
 
-  .players-grid .gridjs-th:nth-child(2),
-  .players-grid .gridjs-td:nth-child(2) {
-    width: 20%;
-  }
-
-  .players-grid .gridjs-th:nth-child(n + 3):nth-child(-n + 11),
-  .players-grid .gridjs-td:nth-child(n + 3):nth-child(-n + 11) {
-    display: none;
-    width: 20%;
-  }
-
-  .players-grid[data-sort-column="3"] .gridjs-th:nth-child(3),
-  .players-grid[data-sort-column="3"] .gridjs-td:nth-child(3),
-  .players-grid[data-sort-column="4"] .gridjs-th:nth-child(4),
-  .players-grid[data-sort-column="4"] .gridjs-td:nth-child(4),
-  .players-grid[data-sort-column="5"] .gridjs-th:nth-child(5),
-  .players-grid[data-sort-column="5"] .gridjs-td:nth-child(5),
-  .players-grid[data-sort-column="6"] .gridjs-th:nth-child(6),
-  .players-grid[data-sort-column="6"] .gridjs-td:nth-child(6),
-  .players-grid[data-sort-column="7"] .gridjs-th:nth-child(7),
-  .players-grid[data-sort-column="7"] .gridjs-td:nth-child(7),
-  .players-grid[data-sort-column="8"] .gridjs-th:nth-child(8),
-  .players-grid[data-sort-column="8"] .gridjs-td:nth-child(8),
-  .players-grid[data-sort-column="9"] .gridjs-th:nth-child(9),
-  .players-grid[data-sort-column="9"] .gridjs-td:nth-child(9),
-  .players-grid[data-sort-column="10"] .gridjs-th:nth-child(10),
-  .players-grid[data-sort-column="10"] .gridjs-td:nth-child(10),
-  .players-grid[data-sort-column="11"] .gridjs-th:nth-child(11),
-  .players-grid[data-sort-column="11"] .gridjs-td:nth-child(11) {
-    display: table-cell;
-  }
-
-  .players-grid[data-sort-column="2"] .gridjs-th:nth-child(2),
-  .players-grid[data-sort-column="2"] .gridjs-td:nth-child(2) {
-    width: 62%;
-  }
-
-  .players-grid .gridjs-th:nth-child(n + 2):nth-child(-n + 11) {
-    font-size: 0.68rem;
+  .players-grid .gridjs-th:nth-child(n + 2),
+  .players-grid .gridjs-td:nth-child(n + 2) {
+    width: 64px;
+    font-size: 0.75rem;
   }
 
   .players-grid .gridjs-td:first-child {
