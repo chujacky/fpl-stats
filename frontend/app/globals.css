@@ -780,7 +780,7 @@ html.dark .compare-table tbody tr:hover td {
 
   .players-grid .gridjs-th:nth-child(1),
   .players-grid .gridjs-td:nth-child(1) {
-    width: 180px;
+    width: 130px;
   }
 
   .players-grid .gridjs-th:nth-child(n + 2),

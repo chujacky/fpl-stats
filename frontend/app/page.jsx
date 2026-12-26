@@ -193,7 +193,7 @@ export default function PlayersTable() {
                     data={rows}
                     columns={[
                         {
-                            name: "Name",
+                            name: "Player",
                             formatter: (name, row) => h(
                                 "div",
                                 { className: "player-name-cell" },
