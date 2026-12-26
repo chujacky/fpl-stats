@@ -331,7 +331,13 @@ html.dark .gridjs-tbody .gridjs-tr:hover .gridjs-td {
 .player-stats-grid .gridjs-td:nth-child(2) {
   position: sticky;
   left: var(--gw-col-width);
+  border-left: none !important;
   box-shadow: 1px 0 0 var(--border);
+}
+
+.player-stats-grid .gridjs-th,
+.player-stats-grid .gridjs-td {
+  box-sizing: border-box;
 }
 
 .player-stats-grid .gridjs-th:nth-child(-n + 2) {
