@@ -9,8 +9,10 @@ import { getTeamsMap } from "@/lib/pbHelpers";
 
 const SORT_COLUMNS = [
     { key: "cost", label: "Cost", index: 3, numeric: true },
-    { key: "points", label: "Points", index: 6, numeric: true },
-    { key: "form", label: "Form", index: 7, numeric: true },
+    { key: "form", label: "Form", index: 4, numeric: true },
+    { key: "points", label: "Points", index: 5, numeric: true },
+    { key: "goals", label: "Goals", index: 6, numeric: true },
+    { key: "assists", label: "Assists", index: 7, numeric: true },
     { key: "dc", label: "DC", index: 8, numeric: true },
     { key: "xg", label: "Expected goals", index: 9, numeric: true },
     { key: "xa", label: "Expected assists", index: 10, numeric: true },
@@ -30,7 +32,6 @@ export default function PlayersTable() {
     const gridRef = useRef(null);
 
     const positionMap = ["GK", "DEF", "MID", "FW"];
-    const selectedSortColumn = SORT_COLUMNS.find(({ key }) => key === selectedSort);
 
     useEffect(() => {
         async function fetchData() {
@@ -185,7 +186,8 @@ export default function PlayersTable() {
             </div>
 
             {/* GRID */}
-            <div className="players-grid" data-sort-column={selectedSortColumn.index - 1}>
+            <p className="mobile-scroll-hint">Swipe horizontally to see more stats</p>
+            <div className="players-grid">
                 <Grid
                     ref={gridRef}
                     data={rows}
