@@ -794,6 +794,42 @@ html.dark .compare-table tbody tr:hover td {
     white-space: normal;
   }
 
+  /* Sticky name column: fixed offset, opaque backgrounds, and no
+     theme borders at the seam (separator is a box-shadow instead,
+     so scrolling cells can't show a doubled/white line). */
+  .players-grid .gridjs-th,
+  .players-grid .gridjs-td {
+    box-sizing: border-box;
+  }
+
+  .players-grid .gridjs-th:first-child,
+  .players-grid .gridjs-td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    border-right: none !important;
+    box-shadow: 1px 0 0 var(--border);
+    background-color: var(--card);
+  }
+
+  .players-grid .gridjs-th:first-child {
+    z-index: 3;
+    background-color: #192431;
+  }
+
+  .players-grid .gridjs-th:nth-child(2),
+  .players-grid .gridjs-td:nth-child(2) {
+    border-left: none !important;
+  }
+
+  html.dark .players-grid .gridjs-tbody .gridjs-tr:nth-child(even) .gridjs-td:first-child {
+    background-color: #17212c;
+  }
+
+  html.dark .players-grid .gridjs-tbody .gridjs-tr:hover .gridjs-td:first-child {
+    background-color: #20302f;
+  }
+
   .player-stats-grid .gridjs-th:nth-child(n + 2),
   .player-stats-grid .gridjs-td:nth-child(n + 2) {
     font-size: 0.68rem;
