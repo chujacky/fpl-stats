@@ -215,9 +215,28 @@ html.dark body {
   font-weight: 400;
 }
 
-.player-stats-grid .gridjs-th,
-.player-stats-grid .gridjs-td {
-  width: calc(100% / 14);
+.player-stats-grid {
+  --gw-col-width: 56px;
+  --opponent-col-width: 76px;
+}
+
+.player-stats-grid .gridjs-th:nth-child(1),
+.player-stats-grid .gridjs-td:nth-child(1) {
+  width: var(--gw-col-width);
+  min-width: var(--gw-col-width);
+  max-width: var(--gw-col-width);
+}
+
+.player-stats-grid .gridjs-th:nth-child(2),
+.player-stats-grid .gridjs-td:nth-child(2) {
+  width: var(--opponent-col-width);
+  min-width: var(--opponent-col-width);
+  max-width: var(--opponent-col-width);
+}
+
+.player-stats-grid .gridjs-th:nth-child(n + 3),
+.player-stats-grid .gridjs-td:nth-child(n + 3) {
+  width: calc((100% - var(--gw-col-width) - var(--opponent-col-width)) / 12);
 }
 
 .player-stats-grid .gridjs-th:nth-child(n + 2),
@@ -305,12 +324,14 @@ html.dark .gridjs-tbody .gridjs-tr:hover .gridjs-td {
 .player-stats-grid .gridjs-td:first-child {
   position: sticky;
   left: 0;
+  border-right: none !important;
 }
 
 .player-stats-grid .gridjs-th:nth-child(2),
 .player-stats-grid .gridjs-td:nth-child(2) {
   position: sticky;
-  left: calc(100% / 14);
+  left: var(--gw-col-width);
+  box-shadow: 1px 0 0 var(--border);
 }
 
 .player-stats-grid .gridjs-th:nth-child(-n + 2) {
