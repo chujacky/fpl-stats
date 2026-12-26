@@ -508,11 +508,6 @@
     overflow-wrap: anywhere;
   }
 
-  .playerMeta,
-  .desktopOnly {
-    display: none;
-  }
-
   .mobileOnly {
     display: inline;
   }
