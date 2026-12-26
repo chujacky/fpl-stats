@@ -508,6 +508,11 @@
     overflow-wrap: anywhere;
   }
 
+  .desktopOnly {
+    display: none;
+  }
+
+
   .mobileOnly {
     display: inline;
   }
