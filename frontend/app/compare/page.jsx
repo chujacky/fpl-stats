@@ -8,7 +8,7 @@ const MAX_PLAYERS = 3;
 const POSITIONS = ["GK", "DEF", "MID", "FW"];
 
 const COMPARISON_STATS = [
-    { label: "Cost", format: (player) => `£${(Number(player.now_cost) / 10).toFixed(1)}m` },
+    { label: "Price", format: (player) => `£${(Number(player.now_cost) / 10).toFixed(1)}m` },
     { label: "Points", key: "total_points" },
     { label: "Form", key: "form", decimals: 1 },
     { label: "G", key: "goals_scored" },

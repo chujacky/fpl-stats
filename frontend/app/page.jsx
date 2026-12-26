@@ -8,9 +8,11 @@ import { pb } from "@/lib/pb";
 import { getTeamsMap } from "@/lib/pbHelpers";
 
 const SORT_COLUMNS = [
-    { key: "cost", label: "Cost", index: 3, numeric: true },
-    { key: "points", label: "Points", index: 6, numeric: true },
-    { key: "form", label: "Form", index: 7, numeric: true },
+    { key: "cost", label: "Price", index: 3, numeric: true },
+    { key: "form", label: "Form", index: 4, numeric: true },
+    { key: "points", label: "Points", index: 5, numeric: true },
+    { key: "goals", label: "Goals", index: 6, numeric: true },
+    { key: "assists", label: "Assists", index: 7, numeric: true },
     { key: "dc", label: "DC", index: 8, numeric: true },
     { key: "xg", label: "Expected goals", index: 9, numeric: true },
     { key: "xa", label: "Expected assists", index: 10, numeric: true },
@@ -30,7 +32,6 @@ export default function PlayersTable() {
     const gridRef = useRef(null);
 
     const positionMap = ["GK", "DEF", "MID", "FW"];
-    const selectedSortColumn = SORT_COLUMNS.find(({ key }) => key === selectedSort);
 
     useEffect(() => {
         async function fetchData() {
@@ -185,13 +186,14 @@ export default function PlayersTable() {
             </div>
 
             {/* GRID */}
-            <div className="players-grid" data-sort-column={selectedSortColumn.index - 1}>
+            <p className="mobile-scroll-hint">Swipe horizontally to see more stats</p>
+            <div className="players-grid">
                 <Grid
                     ref={gridRef}
                     data={rows}
                     columns={[
                         {
-                            name: "Name",
+                            name: "Player",
                             formatter: (name, row) => h(
                                 "div",
                                 { className: "player-name-cell" },
@@ -206,7 +208,7 @@ export default function PlayersTable() {
                         { name: "Team", hidden: true },
                         { name: "Pos", hidden: true },
                         {
-                            name: "Cost",
+                            name: "Price",
                             formatter: (cost) => `£${Number(cost).toFixed(1)}`,
                         },
                         "Form",
