@@ -1,191 +1,195 @@
 import { pb } from "../frontend/lib/pb.js";
-import { getLatestFinishedGameweek } from "./fplGameweeks.js";
+import { getLatestFinishedGameweek, getTargetGameweeks } from "./fplGameweeks.js";
 import { authenticatePocketBaseSuperuser } from "./authenticatePocketBaseSuperuser.js";
+import { runConcurrent, syncRecords } from "./pocketbaseSync.js";
 
 const BACKFILL = process.argv.includes("--backfill") ||
     process.env.BACKFILL_RESULTS === "true";
 
-function valuesEqual(left, right) {
-    if (Object.is(left, right)) {
-        return true;
-    }
-
-    if (typeof left === "number" && typeof right === "number") {
-        return Math.abs(left - right) < 0.0005;
-    }
-
-    return (left === "" || left == null) && (right === "" || right == null);
+function statsRecord(base, stats) {
+    return {
+        ...base,
+        minutes: stats.minutes ?? 0,
+        goals_scored: stats.goals_scored ?? 0,
+        assists: stats.assists ?? 0,
+        clean_sheets: stats.clean_sheets ?? 0,
+        goals_conceded: stats.goals_conceded ?? 0,
+        bonus: stats.bonus ?? 0,
+        yellow_cards: stats.yellow_cards ?? 0,
+        red_cards: stats.red_cards ?? 0,
+        saves: stats.saves ?? 0,
+        expected_goals: Number(stats.expected_goals) || 0,
+        expected_assists: Number(stats.expected_assists) || 0,
+        defensive_contribution: stats.defensive_contribution ?? 0,
+    };
 }
 
-// Upsert function using composite unique index (player + fixture_id)
-async function upsertMatchStat(data) {
-    let existing;
-    try {
-        existing = await pb
-            .collection("player_match_stats")
-            .getFirstListItem(`player="${data.player}" && fixture_id=${data.fixture_id}`);
-    } catch (err) {
-        if (err?.status !== 404) {
-            throw err;
-        }
-
-        await pb.collection("player_match_stats").create(data);
-        console.log("Created:", data.player, "fixture:", data.fixture_id);
-        return;
-    }
-
-    const changed = Object.entries(data).some(
-        ([field, value]) => !valuesEqual(existing[field], value)
-    );
-    if (!changed) {
-        console.log("Unchanged:", data.player, "fixture:", data.fixture_id);
-        return;
-    }
-
-    await pb.collection("player_match_stats").update(existing.id, data);
-    console.log("Updated:", data.player, "fixture:", data.fixture_id);
-}
-
-// Main ingestion
 async function ingest() {
-    try {
-        await authenticatePocketBaseSuperuser();
+    const startedAt = Date.now();
+    await authenticatePocketBaseSuperuser();
 
-        // Get current GW from bootstrap
-        const bootstrapResponse = await fetch(
-            "https://fantasy.premierleague.com/api/bootstrap-static/"
-        );
-        if (!bootstrapResponse.ok) {
-            throw new Error(`Bootstrap request failed: ${bootstrapResponse.status}`);
+    const bootstrapResponse = await fetch(
+        "https://fantasy.premierleague.com/api/bootstrap-static/"
+    );
+    if (!bootstrapResponse.ok) {
+        throw new Error(`Bootstrap request failed: ${bootstrapResponse.status}`);
+    }
+    const bootstrap = await bootstrapResponse.json();
+
+    // Normal runs refresh the live current gameweek plus the latest
+    // finished one (final bonus/data_checked corrections). Backfill
+    // reprocesses every finished gameweek plus the current one.
+    let gameweeks;
+    if (BACKFILL) {
+        const latestFinished = getLatestFinishedGameweek(bootstrap.events);
+        gameweeks = Array.from({ length: latestFinished }, (_, index) => index + 1);
+        for (const gw of getTargetGameweeks(bootstrap.events)) {
+            if (!gameweeks.includes(gw)) gameweeks.push(gw);
         }
-        const bootstrap = await bootstrapResponse.json();
-        const latestFinishedGameweek = getLatestFinishedGameweek(bootstrap.events);
-        const gameweeks = BACKFILL
-            ? Array.from({ length: latestFinishedGameweek }, (_, index) => index + 1)
-            : [latestFinishedGameweek];
+        console.log(`Backfilling gameweeks: ${gameweeks.join(", ")}`);
+    } else {
+        gameweeks = getTargetGameweeks(bootstrap.events);
+        console.log(`Updating gameweeks: ${gameweeks.join(", ")}`);
+    }
+    if (gameweeks.length === 0) {
+        console.log("No gameweek to update yet");
+        return;
+    }
 
-        console.log(BACKFILL
-            ? `Backfilling completed gameweeks through GW ${latestFinishedGameweek}`
-            : `Updating latest finished gameweek: GW ${latestFinishedGameweek}`);
+    const fixturesResponse = await fetch("https://fantasy.premierleague.com/api/fixtures/");
+    if (!fixturesResponse.ok) {
+        throw new Error(`Fixtures request failed: ${fixturesResponse.status}`);
+    }
+    const fixtures = await fixturesResponse.json();
+    const fixturesById = new Map(fixtures.map((fixture) => [fixture.id, fixture]));
 
-        const fixturesResponse = await fetch(
-            "https://fantasy.premierleague.com/api/fixtures/"
-        );
-        if (!fixturesResponse.ok) {
-            throw new Error(`Fixtures request failed: ${fixturesResponse.status}`);
+    const minGameweek = Math.min(...gameweeks);
+    const [players, existingStats] = await Promise.all([
+        pb.collection("players").getFullList(),
+        pb.collection("player_match_stats").getFullList({
+            filter: `gameweek >= ${minGameweek}`,
+        }),
+    ]);
+    const fplToPbMap = new Map(players.map((p) => [p.player_id, p.id]));
+    const fplToTeamMap = new Map(players.map((p) => [p.player_id, p.team_id]));
+    const existingByKey = new Map(
+        existingStats.map((row) => [`${row.player}|${row.fixture_id}`, row])
+    );
+
+    // Per-fixture history is only needed when the fixture list can't
+    // tell us the opponent (transferred players) or for double
+    // gameweeks, where live stats are aggregated across both fixtures
+    // and must be split per fixture.
+    const playerHistoryById = new Map();
+    function getPlayerFixtureHistory(playerId) {
+        if (!playerHistoryById.has(playerId)) {
+            playerHistoryById.set(playerId, (async () => {
+                const response = await fetch(
+                    `https://fantasy.premierleague.com/api/element-summary/${playerId}/`
+                );
+                if (!response.ok) {
+                    throw new Error(`Player history request failed: ${response.status}`);
+                }
+                const summary = await response.json();
+                return new Map(summary.history.map((match) => [match.fixture, match]));
+            })());
         }
-        const fixtures = await fixturesResponse.json();
-        const fixturesById = new Map(fixtures.map((fixture) => [fixture.id, fixture]));
+        return playerHistoryById.get(playerId);
+    }
 
-        const players = await pb.collection("players").getFullList();
-        const fplToPbMap = {};
-        const fplToTeamMap = {};
-        players.forEach(p => {
-            fplToPbMap[p.player_id] = p.id; // player_id is FPL ID in PB
-            fplToTeamMap[p.player_id] = p.team_id;
-        });
+    for (const gw of gameweeks) {
+        const liveResponse = await fetch(
+            `https://fantasy.premierleague.com/api/event/${gw}/live/`
+        );
+        if (!liveResponse.ok) {
+            throw new Error(`Live GW ${gw} request failed: ${liveResponse.status}`);
+        }
+        const liveData = await liveResponse.json();
 
-        const playerHistoryById = new Map();
-        async function getPlayerFixtureHistory(playerId) {
-            if (!playerHistoryById.has(playerId)) {
-                playerHistoryById.set(playerId, (async () => {
-                    const response = await fetch(
-                        `https://fantasy.premierleague.com/api/element-summary/${playerId}/`
-                    );
-                    if (!response.ok) {
-                        throw new Error(`Player history request failed: ${response.status}`);
-                    }
-                    const summary = await response.json();
-                    return new Map(summary.history.map((match) => [match.fixture, match]));
-                })());
+        const records = [];
+        const historyJobs = [];
+
+        for (const player of liveData.elements) {
+            const pbId = fplToPbMap.get(player.id);
+            if (!pbId) {
+                console.warn(`Skipping FPL player ${player.id} — not in PocketBase`);
+                continue;
             }
-            return playerHistoryById.get(playerId);
-        }
+            const isDoubleGameweek = player.explain.length > 1;
 
-        for (const gw of gameweeks) {
-            console.log(`\n--- Gameweek ${gw} ---`);
-
-            // Fetch live stats for GW
-            const liveData = await fetch(
-                `https://fantasy.premierleague.com/api/event/${gw}/live/`
-            ).then(r => r.json());
-
-            for (const player of liveData.elements) {
-                const stats = player.stats;
-                const pbId = fplToPbMap[player.id];
-                if (!pbId) {
-                    console.warn(`Skipping FPL player ${player.id} — not in PocketBase`);
-                    continue;
+            for (const explain of player.explain) {
+                const fixture = fixturesById.get(explain.fixture);
+                const playerTeamId = fplToTeamMap.get(player.id);
+                let opponentTeamId;
+                let wasHome;
+                if (fixture && playerTeamId != null) {
+                    if (fixture.team_h === playerTeamId) {
+                        opponentTeamId = fixture.team_a;
+                        wasHome = true;
+                    } else if (fixture.team_a === playerTeamId) {
+                        opponentTeamId = fixture.team_h;
+                        wasHome = false;
+                    }
                 }
 
-                for (const explain of player.explain) {
-                    const fixture = fixturesById.get(explain.fixture);
-                    const playerTeamId = fplToTeamMap[player.id];
-                    let opponentTeamId;
-                    let wasHome;
-                    if (fixture && playerTeamId != null) {
-                        if (fixture.team_h === playerTeamId) {
-                            opponentTeamId = fixture.team_a;
-                            wasHome = true;
-                        } else if (fixture.team_a === playerTeamId) {
-                            opponentTeamId = fixture.team_h;
-                            wasHome = false;
-                        }
-                    }
+                const base = {
+                    player: pbId,
+                    fixture_id: explain.fixture,
+                    gameweek: gw,
+                };
 
-                    if (opponentTeamId == null || wasHome === undefined) {
+                if (isDoubleGameweek || opponentTeamId == null || wasHome === undefined) {
+                    historyJobs.push(async () => {
                         try {
                             const history = await getPlayerFixtureHistory(player.id);
-                            const historicalFixture = history.get(explain.fixture);
-                            if (
-                                historicalFixture?.opponent_team == null ||
-                                typeof historicalFixture.was_home !== "boolean"
-                            ) {
+                            const match = history.get(explain.fixture);
+                            if (!match) {
                                 console.warn(
-                                    `Skipping FPL player ${player.id}, fixture ${explain.fixture} — no historical opponent data`
+                                    `Skipping FPL player ${player.id}, fixture ${explain.fixture} — no history row`
                                 );
-                                continue;
+                                return;
                             }
-                            opponentTeamId = historicalFixture.opponent_team;
-                            wasHome = historicalFixture.was_home;
+                            records.push(statsRecord({
+                                ...base,
+                                opponent_team_id: match.opponent_team,
+                                was_home: match.was_home,
+                            }, isDoubleGameweek ? match : player.stats));
                         } catch (err) {
                             console.warn(
-                                `Skipping FPL player ${player.id}, fixture ${explain.fixture} — unable to load history: ${err.message}`
+                                `Skipping FPL player ${player.id}, fixture ${explain.fixture} — ${err.message}`
                             );
-                            continue;
                         }
-                    }
-
-                    const record = {
-                        player: pbId,
-                        fixture_id: explain.fixture,
+                    });
+                } else {
+                    records.push(statsRecord({
+                        ...base,
                         opponent_team_id: opponentTeamId,
                         was_home: wasHome,
-                        gameweek: gw,
-                        minutes: stats.minutes ?? 0,
-                        goals_scored: stats.goals_scored ?? 0,
-                        assists: stats.assists ?? 0,
-                        clean_sheets: stats.clean_sheets ?? 0,
-                        goals_conceded: stats.goals_conceded ?? 0,
-                        bonus: stats.bonus ?? 0,
-                        yellow_cards: stats.yellow_cards ?? 0,
-                        red_cards: stats.red_cards ?? 0,
-                        saves: stats.saves ?? 0,
-                        expected_goals: Number(stats.expected_goals) ?? 0,
-                        expected_assists: Number(stats.expected_assists) ?? 0,
-                        defensive_contribution: stats.defensive_contribution ?? 0, // FPL field
-                    };
-
-                    await upsertMatchStat(record);
+                    }, player.stats));
                 }
             }
         }
 
-        console.log("\nIngestion completed ✅");
-    } catch (err) {
-        console.error("Error during ingestion:", err);
-        process.exitCode = 1;
+        await runConcurrent(historyJobs, 10, (job) => job());
+
+        const result = await syncRecords(
+            pb,
+            "player_match_stats",
+            records,
+            existingByKey,
+            (record) => `${record.player}|${record.fixture_id}`
+        );
+        console.log(
+            `GW ${gw}: ${result.written} written / ${result.unchanged} unchanged`
+        );
     }
+
+    console.log(
+        `Ingestion completed in ${((Date.now() - startedAt) / 1000).toFixed(1)}s ✅`
+    );
 }
 
-ingest();
+ingest().catch((err) => {
+    console.error("Error during ingestion:", err);
+    process.exitCode = 1;
+});
