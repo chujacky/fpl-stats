@@ -45,12 +45,16 @@ export async function syncRecords(pb, collection, records, existingByKey, keyOf,
     const writes = [];
     let unchanged = 0;
 
+    // requestKey: null disables PocketBase SDK auto-cancellation for these
+    // intentional concurrent writes; otherwise overlapping creates to the
+    // same collection abort each other.
+
     for (const data of records) {
         const existing = existingByKey.get(keyOf(data));
         if (!existing) {
-            writes.push(() => pb.collection(collection).create(data));
+            writes.push(() => pb.collection(collection).create(data, { requestKey: null }));
         } else if (recordChanged(existing, data)) {
-            writes.push(() => pb.collection(collection).update(existing.id, data));
+            writes.push(() => pb.collection(collection).update(existing.id, data, { requestKey: null }));
         } else {
             unchanged += 1;
         }

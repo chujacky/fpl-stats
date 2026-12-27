@@ -1,4 +1,4 @@
-import { pb } from "../frontend/lib/pb.js";
+import { pb } from "./pb.js";
 import { getLatestFinishedGameweek } from "./fplGameweeks.js";
 import { authenticatePocketBaseSuperuser } from "./authenticatePocketBaseSuperuser.js";
 

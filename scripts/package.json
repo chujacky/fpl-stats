@@ -1,0 +1,12 @@
+{
+  "name": "fpl-stats-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "pocketbase": "0.26.8"
+  }
+}
