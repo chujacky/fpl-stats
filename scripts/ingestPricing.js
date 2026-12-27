@@ -7,7 +7,7 @@
  * PRICE_FIELD (defaults to now_cost).
  */
 
-import { pb } from "../frontend/lib/pb.js";
+import { pb } from "./pb.js";
 import { authenticatePocketBaseSuperuser } from "./authenticatePocketBaseSuperuser.js";
 
 const BOOTSTRAP_URL = "https://fantasy.premierleague.com/api/bootstrap-static/";

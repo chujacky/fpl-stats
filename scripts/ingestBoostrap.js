@@ -1,5 +1,5 @@
 // scripts/ingestBootstrap.js
-import { pb } from "../frontend/lib/pb.js";
+import { pb } from "./pb.js";
 import { authenticatePocketBaseSuperuser } from "./authenticatePocketBaseSuperuser.js";
 import { syncRecords } from "./pocketbaseSync.js";
 

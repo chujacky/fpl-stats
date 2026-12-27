@@ -16,10 +16,13 @@ is fetched from the public FPL API by the ingestion scripts.
 │   ├── pb_data/              # Local PocketBase database and files
 │   └── pb_migrations/        # Collection schemas and access rules
 └── scripts/
+    ├── package.json          # Ingestion-only dependencies (PocketBase SDK)
+    ├── pb.js                 # PocketBase client for ingestion
     ├── ingestBoostrap.js     # Incrementally imports FPL bootstrap data
+    ├── ingestPricing.js      # Imports price-change predictions
     ├── ingestResults.js      # Imports player match stats
     └── resetAndIngestSeason.js
-                              # Clears collections and imports GW 1–15
+                              # Clears collections and reimports the season
 ```
 
 ## Requirements
@@ -58,6 +61,21 @@ Open [http://localhost:3000](http://localhost:3000). PocketBase is available at
 [http://127.0.0.1:8080](http://127.0.0.1:8080) by default. To use a different
 PocketBase address, set `NEXT_PUBLIC_POCKETBASE_URL` in `frontend/.env.local`
 before starting Next.js.
+
+## Ingestion scripts
+
+The scripts have their own minimal dependency set, separate from the frontend,
+so CI does not need to install Next.js just to run ingestion:
+
+```bash
+npm ci --prefix scripts
+export NEXT_PUBLIC_POCKETBASE_URL=https://<app-name>.fly.dev
+export PB_SUPERUSER_EMAIL=<email>
+export PB_SUPERUSER_PASSWORD=<password>
+node scripts/ingestBoostrap.js
+node scripts/ingestResults.js
+node scripts/ingestPricing.js
+```
 
 ## Deploy PocketBase to Fly.io
 
