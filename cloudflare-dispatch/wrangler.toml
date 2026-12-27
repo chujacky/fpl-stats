@@ -2,7 +2,8 @@ name = "fpl-stats-cron-dispatch"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
-# Offset from :00/:15/:30/:45 to avoid GitHub scheduler congestion.
-# Cron Triggers run in UTC; pricing ingest is timezone-agnostic.
+# Cron Triggers run in UTC.
+# Pricing: offset from :00/:15/:30/:45 to avoid GitHub scheduler congestion.
+# Live ingest: every 10 minutes; the Worker no-ops unless a gameweek is live.
 [triggers]
-crons = ["7,22,37,52 * * * *"]
+crons = ["7,22,37,52 * * * *", "*/10 * * * *"]
