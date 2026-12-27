@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: scripts/package-lock.json
 
       - name: Validate PocketBase configuration
         shell: bash
@@ -44,7 +44,7 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        working-directory: frontend
+        working-directory: scripts
 
       - name: Update player price data
         run: node scripts/ingestPricing.js
