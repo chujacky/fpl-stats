@@ -16,3 +16,29 @@ export function getLatestFinishedGameweek(events) {
 
     return latestGameweek;
 }
+
+export function getCurrentGameweek(events) {
+    if (!Array.isArray(events)) {
+        throw new Error("FPL bootstrap response did not include gameweek events");
+    }
+
+    const current = events.find((event) => event?.is_current === true);
+    return Number.isInteger(current?.id) ? current.id : null;
+}
+
+// Gameweeks a normal (non-backfill) run should refresh: the current
+// gameweek while it is live/provisional, plus the latest finished one
+// so final bonus/data_checked corrections land even after rollover.
+export function getTargetGameweeks(events) {
+    const targets = new Set();
+    try {
+        targets.add(getLatestFinishedGameweek(events));
+    } catch {
+        // No finished gameweek yet (season start); current only.
+    }
+    const current = getCurrentGameweek(events);
+    if (current != null) {
+        targets.add(current);
+    }
+    return [...targets].sort((a, b) => a - b);
+}
