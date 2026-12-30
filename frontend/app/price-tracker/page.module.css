@@ -232,6 +232,7 @@
 .table th,
 .table td {
   padding: 0.55rem 0.85rem;
+  font-size: 0.9rem;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
@@ -500,6 +501,10 @@
 
   .table tbody th {
     min-width: 0;
+  }
+
+  .table tbody td {
+    font-size: 0.8rem;
   }
 
   .playerName {

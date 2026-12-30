@@ -184,7 +184,7 @@ html.dark body {
 }
 
 .players-grid .players-grid-cell {
-  font-size: clamp(0.68rem, 1.25vw, 1rem);
+  font-size: 0.9rem;
   font-weight: 400;
 }
 
@@ -592,7 +592,6 @@ html.dark .players-grid .gridjs-search-input {
   border-collapse: collapse;
   background-color: var(--card);
   color: var(--foreground);
-  font-size: clamp(0.68rem, 2.8vw, 1rem);
 }
 
 .compare-table th,
@@ -620,6 +619,7 @@ html.dark .players-grid .gridjs-search-input {
 .compare-table tbody td {
   font-family: var(--font-geist-mono);
   font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
   text-align: right;
 }
 
