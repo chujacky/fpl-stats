@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { Grid } from "gridjs-react";
 import { pb } from "@/lib/pb";
 import { getTeamsMap } from "@/lib/pbHelpers";
+import styles from "./page.module.css";
 
 // Custom hook to load all players once and map FPL ID -> PocketBase ID
 function usePlayersMap() {
@@ -113,13 +114,13 @@ export default function PlayerDetailClient() {
     if (!player) {
         return (
             <main className="app-page">
-                <div className="player-page-loading">Loading player...</div>
+                <div className={styles.playerPageLoading}>Loading player...</div>
             </main>
         );
     }
     return (
         <main className="app-page">
-            <header className="player-page-summary">
+            <header className={styles.playerPageSummary}>
                 <h1 className="app-page-title">{player.web_name}</h1>
                 <p>
                     Team: {teamsMap[player.team_id] || player.team_id} | Position: {["GK", "DEF", "MID", "FW"][player.position - 1]}
@@ -127,7 +128,7 @@ export default function PlayerDetailClient() {
             </header>
 
             <p className="mobile-scroll-hint">Swipe horizontally to see more stats</p>
-            <div className="player-stats-grid">
+            <div className={styles.playerStatsGrid}>
                 <Grid
                     data={rows}
                     columns={[

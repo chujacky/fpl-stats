@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./SiteNavigation.module.css";
 
 const NAV_LINKS = [
     { href: "/", label: "Players" },
@@ -8,12 +9,12 @@ const NAV_LINKS = [
 
 export default function SiteNavigation() {
     return (
-        <header className="site-nav">
-            <div className="site-nav-inner">
-                <Link href="/" className="site-nav-brand">FPL dashboard</Link>
-                <nav className="site-nav-links" aria-label="Main navigation">
+        <header className={styles.siteNav}>
+            <div className={styles.siteNavInner}>
+                <Link href="/" className={styles.siteNavBrand}>FPL dashboard</Link>
+                <nav className={styles.siteNavLinks} aria-label="Main navigation">
                     {NAV_LINKS.map(({ href, label }) => (
-                        <Link key={href} href={href} className="site-nav-link">
+                        <Link key={href} href={href} className={styles.siteNavLink}>
                             {label}
                         </Link>
                     ))}

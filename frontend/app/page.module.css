@@ -1,0 +1,221 @@
+.playersPageTitle {
+  margin-bottom: 1.5rem;
+}
+
+.playerFilters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.playerFilters>div {
+  min-width: 0;
+}
+
+.playerFilters :global(.label) {
+  margin-bottom: 0.45rem;
+  color: var(--muted-foreground);
+}
+
+.playerFilters :global(.select),
+.playerFilters :global(.select) :global(select) {
+  width: 100%;
+  max-width: 100%;
+}
+
+.playersGrid {
+  width: 100%;
+  min-width: 0;
+}
+
+.playersGrid :global(.gridjs-wrapper) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.playersGrid :global(.gridjs-container) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.playersGrid :global(.gridjs-table) {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.playersGrid :global(.gridjs-th),
+.playersGrid :global(.gridjs-td) {
+  width: calc(100% / 11);
+}
+
+.playersGrid :global(.gridjs-th):nth-child(1),
+.playersGrid :global(.gridjs-td):nth-child(1) {
+  width: 22%;
+}
+
+.playersGrid :global(.gridjs-th):nth-child(n + 2),
+.playersGrid :global(.gridjs-td):nth-child(n + 2) {
+  width: 7.8%;
+}
+
+.playersGrid :global(.gridjs-th):nth-child(n + 2):nth-child(-n + 11) {
+  font-size: 0.82rem;
+}
+
+.playersGrid .playersGridCell {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.playersGrid .playersGridCell:first-child {
+  font-weight: 600;
+}
+
+.playersGrid .playerNameCell {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.playersGrid .playerNameMain {
+  color: var(--foreground);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.playersGrid .playerNameMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+:global(html.dark) .playersGrid :global(.gridjs-th):nth-child(1),
+:global(html.dark) .playersGrid :global(.gridjs-td):nth-child(1) {
+  text-align: left;
+}
+
+:global(html.dark) .playersGrid :global(.gridjs-td),
+:global(html.dark) .playersGrid :global(.gridjs-th) {
+  font-family: var(--font-geist-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+:global(html.dark) .playersGrid :global(.gridjs-td):first-child {
+  color: #f3f7fb;
+}
+
+.playersGrid :global(.gridjs-pagination) :global(.gridjs-summary) {
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
+}
+
+.playersGrid :global(.gridjs-pagination) :global(.gridjs-pages) button {
+  min-width: clamp(1.6rem, 2vw, 2rem);
+  padding: clamp(0.25rem, 0.5vw, 0.4rem) clamp(0.3rem, 0.6vw, 0.45rem);
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
+}
+
+:global(html.dark) .playersGrid :global(.gridjs-search-input) {
+  border-color: var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .playerFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .playerFilterSort {
+    grid-column: 1 / -1;
+  }
+
+  .playersGrid :global(.gridjs-table) {
+    table-layout: fixed;
+  }
+
+  .playersGrid :global(.gridjs-table) {
+    min-width: 820px;
+  }
+
+  .playersGrid :global(.gridjs-th):nth-child(1),
+  .playersGrid :global(.gridjs-td):nth-child(1) {
+    width: 130px;
+  }
+
+  .playersGrid :global(.gridjs-th):nth-child(n + 2),
+  .playersGrid :global(.gridjs-td):nth-child(n + 2) {
+    width: 64px;
+    font-size: 0.75rem;
+  }
+
+  .playersGrid :global(.gridjs-td):first-child {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  /* Sticky name column: fixed offset, opaque backgrounds, and no
+     theme borders at the seam (separator is a box-shadow instead,
+     so scrolling cells can't show a doubled/white line). */
+  .playersGrid :global(.gridjs-th),
+  .playersGrid :global(.gridjs-td) {
+    box-sizing: border-box;
+  }
+
+  .playersGrid :global(.gridjs-th):first-child,
+  .playersGrid :global(.gridjs-td):first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    border-right: none !important;
+    box-shadow: 1px 0 0 var(--border);
+    background-color: var(--card);
+  }
+
+  .playersGrid :global(.gridjs-th):first-child {
+    z-index: 3;
+    background-color: #192431;
+  }
+
+  .playersGrid :global(.gridjs-th):nth-child(2),
+  .playersGrid :global(.gridjs-td):nth-child(2) {
+    border-left: none !important;
+  }
+
+  :global(html.dark) .playersGrid :global(.gridjs-tbody) :global(.gridjs-tr):nth-child(even) :global(.gridjs-td):first-child {
+    background-color: #17212c;
+  }
+
+  :global(html.dark) .playersGrid :global(.gridjs-tbody) :global(.gridjs-tr):hover :global(.gridjs-td):first-child {
+    background-color: #20302f;
+  }
+}
+
+@media (max-width: 480px) {
+  .playerFilters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .playerFilterSort {
+    grid-column: auto;
+  }
+
+  .playersGrid :global(.gridjs-th),
+  .playersGrid :global(.gridjs-td) {
+    padding: 0.45rem 0.4rem !important;
+  }
+
+  .playersGrid :global(.gridjs-th) {
+    font-size: 0.68rem;
+  }
+}

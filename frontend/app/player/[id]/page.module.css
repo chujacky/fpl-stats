@@ -1,0 +1,110 @@
+.playerPageSummary {
+  margin-bottom: 1.5rem;
+}
+
+.playerPageSummary :global(.app-page-title) {
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.playerPageSummary p {
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+.playerPageLoading {
+  min-height: 45vh;
+}
+
+.playerStatsGrid {
+  width: 100%;
+  min-width: 0;
+}
+
+.playerStatsGrid :global(.gridjs-wrapper) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.playerStatsGrid :global(.gridjs-container) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.playerStatsGrid :global(.gridjs-table) {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.playerStatsGrid :global(.gridjs-th),
+.playerStatsGrid :global(.gridjs-td) {
+  width: calc(100% / 14);
+}
+
+.playerStatsGrid :global(.gridjs-th):nth-child(n + 2),
+.playerStatsGrid :global(.gridjs-td):nth-child(n + 2) {
+  font-size: 0.82rem;
+}
+
+.playerStatsGrid :global(.gridjs-tbody) :global(.gridjs-tr):last-child :global(.gridjs-td) {
+  border-top: 2px solid var(--border);
+  font-weight: 700;
+}
+
+:global(html.dark) .playerStatsGrid :global(.gridjs-td):first-child {
+  color: #f3f7fb;
+}
+
+:global(html.dark) .playerStatsGrid :global(.gridjs-td):first-child {
+  font-weight: 600;
+}
+
+:global(html.dark) .playerStatsGrid :global(.gridjs-td) {
+  font-family: var(--font-geist-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+:global(html.dark) .playerStatsGrid :global(.gridjs-th):nth-child(-n + 2) {
+  background-color: #192431;
+}
+
+:global(html.dark) .playerStatsGrid :global(.gridjs-td):nth-child(-n + 2) {
+  background-color: #121b25;
+}
+
+:global(html.dark) .playerStatsGrid :global(.gridjs-tbody) :global(.gridjs-tr):nth-child(even) :global(.gridjs-td):nth-child(-n + 2) {
+  background-color: #17212c;
+}
+
+:global(html.dark) .playerStatsGrid :global(.gridjs-tbody) :global(.gridjs-tr):hover :global(.gridjs-td):nth-child(-n + 2) {
+  background-color: #20302f;
+}
+
+@media (max-width: 768px) {
+  .playerStatsGrid :global(.gridjs-table) {
+    table-layout: fixed;
+  }
+
+  .playerStatsGrid :global(.gridjs-table) {
+    min-width: 860px;
+  }
+
+  .playerStatsGrid :global(.gridjs-th):nth-child(n + 2),
+  .playerStatsGrid :global(.gridjs-td):nth-child(n + 2) {
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .playerStatsGrid :global(.gridjs-th),
+  .playerStatsGrid :global(.gridjs-td) {
+    padding: 0.45rem 0.4rem !important;
+  }
+
+  .playerStatsGrid :global(.gridjs-th),
+  .playerStatsGrid :global(.gridjs-td) {
+    font-size: 0.8rem;
+  }
+}

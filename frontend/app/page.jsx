@@ -6,6 +6,7 @@ import { h } from "gridjs";
 import { Grid } from "gridjs-react";
 import { pb } from "@/lib/pb";
 import { getTeamsMap } from "@/lib/pbHelpers";
+import styles from "./page.module.css";
 
 const SORT_COLUMNS = [
     { key: "cost", label: "Price", index: 3, numeric: true },
@@ -129,10 +130,10 @@ export default function PlayersTable() {
 
     return (
         <main className="app-page">
-            <h1 className="app-page-title players-page-title">FPL Players</h1>
+            <h1 className={`app-page-title ${styles.playersPageTitle}`}>FPL Players</h1>
 
             {/* FILTERS */}
-            <div className="player-filters">
+            <div className={styles.playerFilters}>
 
                 {/* Position Filter */}
                 <div>
@@ -172,7 +173,7 @@ export default function PlayersTable() {
                 </div>
 
                 {/* Sort Order */}
-                <div className="player-filter-sort">
+                <div className={styles.playerFilterSort}>
                     <label className="label">Sort by (descending)</label>
                     <div className="select">
                         <select
@@ -191,7 +192,7 @@ export default function PlayersTable() {
 
             {/* GRID */}
             <p className="mobile-scroll-hint">Swipe horizontally to see more stats</p>
-            <div className="players-grid">
+            <div className={styles.playersGrid}>
                 <Grid
                     ref={gridRef}
                     data={rows}
@@ -200,11 +201,11 @@ export default function PlayersTable() {
                             name: "Player",
                             formatter: (name, row) => h(
                                 "div",
-                                { className: "player-name-cell" },
-                                h("span", { className: "player-name-main" }, name),
+                                { className: styles.playerNameCell },
+                                h("span", { className: styles.playerNameMain }, name),
                                 h(
                                     "span",
-                                    { className: "player-name-meta" },
+                                    { className: styles.playerNameMeta },
                                     `${row.cells[1].data} · ${row.cells[2].data}`
                                 )
                             ),
@@ -249,7 +250,7 @@ export default function PlayersTable() {
                         limit: 20,
                     }}
                     className={{
-                        td: "players-grid-cell",
+                        td: styles.playersGridCell,
                     }}
                     style={{
                         td: {

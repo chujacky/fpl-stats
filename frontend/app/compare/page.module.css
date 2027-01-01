@@ -1,0 +1,232 @@
+.comparePage :global(.app-page-title) {
+  margin-bottom: 0.5rem;
+}
+
+.compareDescription,
+.compareStatus {
+  color: var(--muted-foreground);
+  font-size: clamp(0.82rem, 2.5vw, 1rem);
+}
+
+.compareDescription {
+  margin-bottom: 1.5rem;
+}
+
+.compareSearch {
+  position: relative;
+  max-width: 36rem;
+}
+
+.compareSearchInput {
+  border-color: var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: 1rem;
+}
+
+.compareSuggestions {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  right: 0;
+  left: 0;
+  max-height: 20rem;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.compareSuggestion {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.85rem;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  text-align: left;
+}
+
+.compareSuggestion+.compareSuggestion {
+  border-top: 1px solid var(--border);
+}
+
+.compareSuggestion:hover,
+.compareSuggestion:focus-visible {
+  background-color: var(--muted);
+}
+
+.compareSuggestionDetail,
+.comparePlayerDetail {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.compareStatus,
+.compareError {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.compareError {
+  color: var(--destructive);
+}
+
+.compareSelected {
+  margin-top: 1.5rem;
+}
+
+.compareSectionTitle {
+  margin-bottom: 0.6rem;
+}
+
+.compareSelectedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compareSelectedItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.6rem 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+}
+
+.compareRemove {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.compareRemove:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+.comparePrompt {
+  margin-top: 1.5rem;
+}
+
+.compareTableWrap {
+  width: 100%;
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.compareTable {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background-color: var(--card);
+  color: var(--foreground);
+}
+
+.compareTable th,
+.compareTable td {
+  padding: clamp(0.35rem, 2vw, 0.75rem) clamp(0.3rem, 2.2vw, 1rem);
+  border: 1px solid var(--border);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.compareTable thead th {
+  background-color: #f9fafb;
+  color: var(--muted-foreground);
+  font-size: clamp(0.58rem, 2.1vw, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  vertical-align: top;
+}
+
+.compareTable tbody th {
+  font-weight: 600;
+}
+
+.compareTable tbody td {
+  font-family: var(--font-geist-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.compareTable tbody th,
+.compareTable tbody td {
+  background-color: var(--card);
+  transition: background-color 140ms ease;
+}
+
+.compareTable tbody tr:nth-child(even) th,
+.compareTable tbody tr:nth-child(even) td {
+  background-color: #f3f6fa;
+}
+
+.compareTable tbody tr:hover th,
+.compareTable tbody tr:hover td {
+  background-color: #e7edf5;
+}
+
+.compareTable tbody tr+tr th,
+.compareTable tbody tr+tr td {
+  border-top-width: 2px;
+}
+
+:global(html.dark) .compareTable thead th {
+  border-color: var(--border);
+  background-color: #192431;
+  color: var(--muted-foreground);
+}
+
+:global(html.dark) .compareTable tbody th,
+:global(html.dark) .compareTable tbody td {
+  border-color: var(--border);
+  background-color: var(--card);
+  color: var(--foreground);
+}
+
+:global(html.dark) .compareTable tbody tr:nth-child(even) th,
+:global(html.dark) .compareTable tbody tr:nth-child(even) td {
+  background-color: #17212c;
+}
+
+:global(html.dark) .compareTable tbody tr:hover th,
+:global(html.dark) .compareTable tbody tr:hover td {
+  background-color: #20302f;
+}
+
+.comparePlayerName {
+  display: block;
+  color: var(--foreground);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.comparePlayerDetail {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}

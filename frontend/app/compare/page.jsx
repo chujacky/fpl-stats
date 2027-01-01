@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { getTeamsMap } from "@/lib/pbHelpers";
 import { pb } from "@/lib/pb";
+import styles from "./page.module.css";
 
 const MAX_PLAYERS = 3;
 const POSITIONS = ["GK", "DEF", "MID", "FW"];
@@ -123,19 +124,19 @@ export default function ComparePlayersPage() {
     }
 
     return (
-        <main className="app-page compare-page">
+        <main className={`app-page ${styles.comparePage}`}>
             <h1 className="app-page-title">Compare Players</h1>
-            <p className="compare-description">
+            <p className={styles.compareDescription}>
                 Search and select 2 or 3 players to compare their season stats.
             </p>
 
-            <div className="compare-search">
+            <div className={styles.compareSearch}>
                 <label className="label" htmlFor="compare-player-search">
                     Add a player
                 </label>
                 <input
                     id="compare-player-search"
-                    className="input compare-search-input"
+                    className={`input ${styles.compareSearchInput}`}
                     type="search"
                     autoComplete="off"
                     placeholder="Search by player name"
@@ -143,40 +144,40 @@ export default function ComparePlayersPage() {
                     onChange={(event) => setSearchTerm(event.target.value)}
                     disabled={loading || selectedPlayers.length >= MAX_PLAYERS}
                 />
-                {loading && <p className="compare-status">Loading players…</p>}
-                {error && <p className="compare-error" role="alert">{error}</p>}
-                {teamError && <p className="compare-status" role="status">{teamError}</p>}
+                {loading && <p className={styles.compareStatus}>Loading players…</p>}
+                {error && <p className={styles.compareError} role="alert">{error}</p>}
+                {teamError && <p className={styles.compareStatus} role="status">{teamError}</p>}
                 {!loading && !error && searchTerm.trim() && selectedPlayers.length < MAX_PLAYERS && (
-                    <div className="compare-suggestions" role="listbox" aria-label="Matching players">
+                    <div className={styles.compareSuggestions} role="listbox" aria-label="Matching players">
                         {suggestions.length ? suggestions.map((player) => (
                             <button
                                 key={player.player_id}
-                                className="compare-suggestion"
+                                className={styles.compareSuggestion}
                                 type="button"
                                 onClick={() => addPlayer(player)}
                             >
                                 <span>{player.web_name}</span>
-                                <span className="compare-suggestion-detail">
+                                <span className={styles.compareSuggestionDetail}>
                                     {teamsMap[player.team_id] || "Unknown"} · {POSITIONS[player.position - 1] || "—"}
                                 </span>
                             </button>
                         )) : (
-                            <p className="compare-status">No matching players found.</p>
+                            <p className={styles.compareStatus}>No matching players found.</p>
                         )}
                     </div>
                 )}
             </div>
 
             {selectedPlayers.length > 0 && (
-                <div className="compare-selected">
-                    <h2 className="app-section-title compare-section-title">Selected players ({selectedPlayers.length}/{MAX_PLAYERS})</h2>
-                    <ul className="compare-selected-list">
+                <div className={styles.compareSelected}>
+                    <h2 className={`app-section-title ${styles.compareSectionTitle}`}>Selected players ({selectedPlayers.length}/{MAX_PLAYERS})</h2>
+                    <ul className={styles.compareSelectedList}>
                         {selectedPlayers.map((player) => (
-                            <li className="compare-selected-item" key={player.player_id}>
+                            <li className={styles.compareSelectedItem} key={player.player_id}>
                                 <span>{player.web_name}</span>
                                 <button
                                     type="button"
-                                    className="compare-remove"
+                                    className={styles.compareRemove}
                                     onClick={() => removePlayer(player.player_id)}
                                     aria-label={`Remove ${player.web_name}`}
                                 >
@@ -189,19 +190,19 @@ export default function ComparePlayersPage() {
             )}
 
             {selectedPlayers.length < 2 ? (
-                <p className="compare-status compare-prompt">
+                <p className={`${styles.compareStatus} ${styles.comparePrompt}`}>
                     Select at least two players to see the comparison.
                 </p>
             ) : (
-                <div className="compare-table-wrap">
-                    <table className="compare-table">
+                <div className={styles.compareTableWrap}>
+                    <table className={styles.compareTable}>
                         <thead>
                             <tr>
                                 <th scope="col">Stat</th>
                                 {selectedPlayers.map((player) => (
                                     <th scope="col" key={player.player_id}>
-                                        <span className="compare-player-name">{player.web_name}</span>
-                                        <span className="compare-player-detail">
+                                        <span className={styles.comparePlayerName}>{player.web_name}</span>
+                                        <span className={styles.comparePlayerDetail}>
                                             {teamsMap[player.team_id] || "Unknown"} · {POSITIONS[player.position - 1] || "—"}
                                         </span>
                                     </th>
