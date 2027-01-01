@@ -27,16 +27,16 @@
   gap: 0.65rem;
   color: var(--muted-foreground);
   font-size: 0.85rem;
-}
 
-.updateItem svg {
-  flex: 0 0 auto;
-  color: var(--primary);
-}
+  svg {
+    flex: 0 0 auto;
+    color: var(--primary);
+  }
 
-.updateItem strong {
-  margin-right: 0.25rem;
-  color: var(--foreground);
+  strong {
+    margin-right: 0.25rem;
+    color: var(--foreground);
+  }
 }
 
 .sourceLabel {
@@ -86,32 +86,40 @@
   font-weight: 800;
 }
 
-.summaryCard p {
-  margin: 0 0 0.1rem;
-  color: var(--muted-foreground);
-  font-size: 0.82rem;
+.summaryCard {
+  p {
+    margin: 0 0 0.1rem;
+    color: var(--muted-foreground);
+    font-size: 0.82rem;
+  }
+
+  strong {
+    font-size: 1.5rem;
+    font-family: var(--font-geist-mono);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
 }
 
-.summaryCard strong {
-  font-size: 1.5rem;
-  font-family: var(--font-geist-mono);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
+.riseCard {
+  .summaryIcon,
+  strong {
+    color: #55cda3;
+  }
 }
 
-.riseCard .summaryIcon,
-.riseCard strong {
-  color: #55cda3;
+.fallCard {
+  .summaryIcon,
+  strong {
+    color: #ff7b83;
+  }
 }
 
-.fallCard .summaryIcon,
-.fallCard strong {
-  color: #ff7b83;
-}
-
-.nearCard .summaryIcon,
-.nearCard strong {
-  color: #f2b85f;
+.nearCard {
+  .summaryIcon,
+  strong {
+    color: #f2b85f;
+  }
 }
 
 .trackerSection {
@@ -127,12 +135,12 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.25rem 1.25rem 1rem;
-}
 
-.sectionHeading p {
-  margin: 0.3rem 0 0;
-  color: var(--muted-foreground);
-  font-size: 0.8rem;
+  p {
+    margin: 0.3rem 0 0;
+    color: var(--muted-foreground);
+    font-size: 0.8rem;
+  }
 }
 
 .toolbar {
@@ -149,28 +157,28 @@
 .tabs {
   display: flex;
   gap: 0.3rem;
-}
 
-.tabs button {
-  padding: 0.48rem 0.7rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--muted-foreground);
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-}
+  button {
+    padding: 0.48rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
 
-.tabs button:hover {
-  color: var(--foreground);
-}
+    &:hover {
+      color: var(--foreground);
+    }
+  }
 
-.tabs .activeTab {
-  border-color: var(--border);
-  background: var(--card);
-  color: var(--foreground);
+  .activeTab {
+    border-color: var(--border);
+    background: var(--card);
+    color: var(--foreground);
+  }
 }
 
 .searchBox {
@@ -183,21 +191,21 @@
   border-radius: var(--radius-md);
   background: var(--card);
   color: var(--muted-foreground);
-}
 
-.searchBox input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--foreground);
-  font: inherit;
-  font-size: 0.82rem;
-}
+  input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--foreground);
+    font: inherit;
+    font-size: 0.82rem;
 
-.searchBox input::placeholder {
-  color: var(--muted-foreground);
+    &::placeholder {
+      color: var(--muted-foreground);
+    }
+  }
 }
 
 .visuallyHidden {
@@ -229,32 +237,40 @@
   display: none;
 }
 
-.table th,
-.table td {
-  padding: 0.55rem 0.85rem;
-  font-size: 0.9rem;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
+.table {
+  th,
+  td {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
 }
 
-.table thead th {
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-  background: color-mix(in srgb, var(--card) 88%, var(--muted));
-  color: var(--muted-foreground);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.table {
+  thead th {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    background: color-mix(in srgb, var(--card) 88%, var(--muted));
+    color: var(--muted-foreground);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
 }
 
-.table tbody tr:last-child th,
-.table tbody tr:last-child td {
-  border-bottom: 0;
+.table {
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
 }
 
-.table tbody tr:hover {
-  background: color-mix(in srgb, var(--card) 80%, var(--muted));
+.table {
+  tbody tr:hover {
+    background: color-mix(in srgb, var(--card) 80%, var(--muted));
+  }
 }
 
 .pagination {
@@ -279,32 +295,34 @@
   align-items: center;
   gap: 0.6rem;
   white-space: nowrap;
+
+  button {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    color: var(--foreground);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
+  }
 }
 
-.paginationControls button {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--card);
-  color: var(--foreground);
-  cursor: pointer;
-}
-
-.paginationControls button:hover:not(:disabled) {
-  border-color: var(--primary);
-}
-
-.paginationControls button:disabled {
-  cursor: not-allowed;
-  opacity: 0.4;
-}
-
-.table tbody th {
-  min-width: 150px;
-  font-weight: 600;
+.table {
+  tbody th {
+    min-width: 150px;
+    font-weight: 600;
+  }
 }
 
 .playerName {
@@ -390,17 +408,19 @@
   text-align: center;
 }
 
-.emptyState h3 {
-  margin: 0;
-  font-size: 1rem;
-}
+.emptyState {
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
 
-.emptyState p {
-  max-width: 34rem;
-  margin: 0.55rem auto 0;
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-  line-height: 1.6;
+  p {
+    max-width: 34rem;
+    margin: 0.55rem auto 0;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
 }
 
 @media (max-width: 700px) {
@@ -425,12 +445,14 @@
     height: 2rem;
   }
 
-  .summaryCard p {
-    font-size: 0.72rem;
-  }
+  .summaryCard {
+    p {
+      font-size: 0.72rem;
+    }
 
-  .summaryCard strong {
-    font-size: 1.25rem;
+    strong {
+      font-size: 1.25rem;
+    }
   }
 
   .sectionHeading {
@@ -452,59 +474,61 @@
     table-layout: fixed;
   }
 
-  .table th:nth-child(2),
-  .table td:nth-child(2) {
-    display: none;
-  }
+  .table {
+    th:nth-child(2),
+    td:nth-child(2) {
+      display: none;
+    }
 
-  .table th,
-  .table td {
-    padding: 0.42rem 0.2rem;
-  }
+    th,
+    td {
+      padding: 0.42rem 0.2rem;
+    }
 
-  .table th:first-child,
-  .table td:first-child {
-    padding-left: 0.5rem;
-  }
+    th:first-child,
+    td:first-child {
+      padding-left: 0.5rem;
+    }
 
-  .table th:last-child,
-  .table td:last-child {
-    padding-right: 0.5rem;
-  }
+    th:last-child,
+    td:last-child {
+      padding-right: 0.5rem;
+    }
 
-  .table thead th {
-    padding: 0.55rem 0.2rem;
-    font-size: 0.58rem;
-    letter-spacing: 0.02em;
-    overflow-wrap: anywhere;
-  }
+    thead th {
+      padding: 0.55rem 0.2rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.02em;
+      overflow-wrap: anywhere;
+    }
 
-  .table th:nth-child(1),
-  .table td:nth-child(1) {
-    width: 32%;
-  }
+    th:nth-child(1),
+    td:nth-child(1) {
+      width: 32%;
+    }
 
-  .table th:nth-child(3),
-  .table td:nth-child(3) {
-    width: 18%;
-  }
+    th:nth-child(3),
+    td:nth-child(3) {
+      width: 18%;
+    }
 
-  .table th:nth-child(4),
-  .table td:nth-child(4) {
-    width: 18%;
-  }
+    th:nth-child(4),
+    td:nth-child(4) {
+      width: 18%;
+    }
 
-  .table th:nth-child(5),
-  .table td:nth-child(5) {
-    width: 32%;
-  }
+    th:nth-child(5),
+    td:nth-child(5) {
+      width: 32%;
+    }
 
-  .table tbody th {
-    min-width: 0;
-  }
+    tbody th {
+      min-width: 0;
+    }
 
-  .table tbody td {
-    font-size: 0.8rem;
+    tbody td {
+      font-size: 0.8rem;
+    }
   }
 
   .playerName {

@@ -51,15 +51,15 @@
   color: var(--foreground);
   cursor: pointer;
   text-align: left;
-}
 
-.compareSuggestion+.compareSuggestion {
-  border-top: 1px solid var(--border);
-}
+  & + & {
+    border-top: 1px solid var(--border);
+  }
 
-.compareSuggestion:hover,
-.compareSuggestion:focus-visible {
-  background-color: var(--muted);
+  &:hover,
+  &:focus-visible {
+    background-color: var(--muted);
+  }
 }
 
 .compareSuggestionDetail,
@@ -114,9 +114,11 @@
   font-size: 0.8rem;
 }
 
-.compareRemove:hover {
-  color: var(--foreground);
-  text-decoration: underline;
+.compareRemove {
+  &:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+  }
 }
 
 .comparePrompt {
@@ -137,56 +139,56 @@
   border-collapse: collapse;
   background-color: var(--card);
   color: var(--foreground);
-}
 
-.compareTable th,
-.compareTable td {
-  padding: clamp(0.35rem, 2vw, 0.75rem) clamp(0.3rem, 2.2vw, 1rem);
-  border: 1px solid var(--border);
-  text-align: left;
-  overflow-wrap: anywhere;
-}
+  th,
+  td {
+    padding: clamp(0.35rem, 2vw, 0.75rem) clamp(0.3rem, 2.2vw, 1rem);
+    border: 1px solid var(--border);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
 
-.compareTable thead th {
-  background-color: #f9fafb;
-  color: var(--muted-foreground);
-  font-size: clamp(0.58rem, 2.1vw, 0.75rem);
-  font-weight: 700;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  vertical-align: top;
-}
+  thead th {
+    background-color: #f9fafb;
+    color: var(--muted-foreground);
+    font-size: clamp(0.58rem, 2.1vw, 0.75rem);
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    vertical-align: top;
+  }
 
-.compareTable tbody th {
-  font-weight: 600;
-}
+  tbody th {
+    font-weight: 600;
+  }
 
-.compareTable tbody td {
-  font-family: var(--font-geist-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.9rem;
-  text-align: right;
-}
+  tbody td {
+    font-family: var(--font-geist-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.9rem;
+    text-align: right;
+  }
 
-.compareTable tbody th,
-.compareTable tbody td {
-  background-color: var(--card);
-  transition: background-color 140ms ease;
-}
+  tbody th,
+  tbody td {
+    background-color: var(--card);
+    transition: background-color 140ms ease;
+  }
 
-.compareTable tbody tr:nth-child(even) th,
-.compareTable tbody tr:nth-child(even) td {
-  background-color: #f3f6fa;
-}
+  tbody tr:nth-child(even) th,
+  tbody tr:nth-child(even) td {
+    background-color: #f3f6fa;
+  }
 
-.compareTable tbody tr:hover th,
-.compareTable tbody tr:hover td {
-  background-color: #e7edf5;
-}
+  tbody tr:hover th,
+  tbody tr:hover td {
+    background-color: #e7edf5;
+  }
 
-.compareTable tbody tr+tr th,
-.compareTable tbody tr+tr td {
-  border-top-width: 2px;
+  tbody tr+tr th,
+  tbody tr+tr td {
+    border-top-width: 2px;
+  }
 }
 
 :global(html.dark) .compareTable thead th {

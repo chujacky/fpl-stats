@@ -26,12 +26,12 @@
   text-decoration: none;
   text-transform: uppercase;
   white-space: nowrap;
-}
 
-.siteNavBrand:hover,
-.siteNavBrand:focus-visible {
-  color: var(--foreground);
-  text-decoration: none;
+  &:hover,
+  &:focus-visible {
+    color: var(--foreground);
+    text-decoration: none;
+  }
 }
 
 .siteNavLinks {
@@ -48,13 +48,13 @@
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-}
 
-.siteNavLink:hover,
-.siteNavLink:focus-visible {
-  background: var(--muted);
-  color: var(--foreground);
-  text-decoration: none;
+  &:hover,
+  &:focus-visible {
+    background: var(--muted);
+    color: var(--foreground);
+    text-decoration: none;
+  }
 }
 
 @media (max-width: 480px) {

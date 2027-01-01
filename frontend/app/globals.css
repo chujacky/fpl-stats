@@ -158,12 +158,14 @@ html.dark body {
   color: var(--foreground);
 }
 
-.gridjs-tbody .gridjs-tr:nth-child(even) .gridjs-td {
-  background-color: #f3f6fa;
-}
+.gridjs-tbody {
+  .gridjs-tr:nth-child(even) .gridjs-td {
+    background-color: #f3f6fa;
+  }
 
-.gridjs-tbody .gridjs-tr:hover .gridjs-td {
-  background-color: #e7edf5;
+  .gridjs-tr:hover .gridjs-td {
+    background-color: #e7edf5;
+  }
 }
 
 html.dark .gridjs-container {
@@ -306,30 +308,30 @@ html.dark button.gridjs-sort {
     align-items: center;
     justify-content: space-between;
     gap: 0.35rem;
-  }
 
-  .gridjs-pagination .gridjs-summary {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    float: none;
-    font-size: 0.72rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+    .gridjs-summary {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      float: none;
+      font-size: 0.72rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
-  .gridjs-pagination .gridjs-pages {
-    display: flex;
-    flex: 0 0 auto;
-    flex-wrap: nowrap;
-    float: none;
-    gap: 0;
-  }
+    .gridjs-pages {
+      display: flex;
+      flex: 0 0 auto;
+      flex-wrap: nowrap;
+      float: none;
+      gap: 0;
 
-  .gridjs-pagination .gridjs-pages button {
-    min-width: 1.6rem;
-    padding: 0.25rem 0.3rem;
-    font-size: 0.72rem;
+      button {
+        min-width: 1.6rem;
+        padding: 0.25rem 0.3rem;
+        font-size: 0.72rem;
+      }
+    }
   }
 }
 
