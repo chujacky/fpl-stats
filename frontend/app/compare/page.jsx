@@ -21,6 +21,9 @@ const COMPARISON_STATS = [
     { label: "CS", key: "clean_sheets" },
     { label: "xG", key: "expected_goals", decimals: 2 },
     { label: "xA", key: "expected_assists", decimals: 2 },
+    { label: "xG L5", key: "expected_goals_last5", decimals: 2 },
+    { label: "xA L5", key: "expected_assists_last5", decimals: 2 },
+    { label: "Mins L5", key: "minutes_last5" },
     { label: "DC", key: "defensive_contribution" },
 ];
 

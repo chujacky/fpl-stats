@@ -16,8 +16,10 @@ const SORT_COLUMNS = [
     { key: "dc", label: "DC", index: 8, numeric: true },
     { key: "xg", label: "Expected goals", index: 9, numeric: true },
     { key: "xa", label: "Expected assists", index: 10, numeric: true },
-    { key: "cleanSheets", label: "CS", index: 11, numeric: true },
-    { key: "bonus", label: "B", index: 12, numeric: true },
+    { key: "xgLast5", label: "xG last 5", index: 11, numeric: true },
+    { key: "xaLast5", label: "xA last 5", index: 12, numeric: true },
+    { key: "cleanSheets", label: "CS", index: 13, numeric: true },
+    { key: "bonus", label: "B", index: 14, numeric: true },
 ];
 
 export default function PlayersTable() {
@@ -82,6 +84,8 @@ export default function PlayersTable() {
             p.defensive_contribution ?? 0,
             p.expected_goals ?? 0,
             p.expected_assists ?? 0,
+            p.expected_goals_last5 ?? 0,
+            p.expected_assists_last5 ?? 0,
             p.clean_sheets ?? 0,
             p.bonus ?? 0,
             p.player_id
@@ -218,6 +222,14 @@ export default function PlayersTable() {
                         "DC",
                         "xG",
                         "xA",
+                        {
+                            name: "xG L5",
+                            formatter: (value) => Number(value).toFixed(2),
+                        },
+                        {
+                            name: "xA L5",
+                            formatter: (value) => Number(value).toFixed(2),
+                        },
                         "CS",
                         "B",
                         { name: "fplid", hidden: true }

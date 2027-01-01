@@ -1,5 +1,9 @@
 import { pb } from "./pb.js";
-import { getLatestFinishedGameweek, getTargetGameweeks } from "./fplGameweeks.js";
+import {
+    getCurrentGameweek,
+    getLatestFinishedGameweek,
+    getTargetGameweeks,
+} from "./fplGameweeks.js";
 import { authenticatePocketBaseSuperuser } from "./authenticatePocketBaseSuperuser.js";
 import { runConcurrent, syncRecords } from "./pocketbaseSync.js";
 
@@ -181,6 +185,82 @@ async function ingest() {
         );
         console.log(
             `GW ${gw}: ${result.written} written / ${result.unchanged} unchanged`
+        );
+    }
+
+    const currentGameweek = getCurrentGameweek(bootstrap.events);
+    let latestFinishedGameweek;
+    try {
+        latestFinishedGameweek = getLatestFinishedGameweek(bootstrap.events);
+    } catch {
+        latestFinishedGameweek = 0;
+    }
+    const currentHasStarted = currentGameweek != null &&
+        fixtures.some((fixture) =>
+            fixture.event === currentGameweek && fixture.started
+        );
+    const anchorGameweek = currentHasStarted
+        ? currentGameweek
+        : latestFinishedGameweek;
+
+    if (anchorGameweek !== 0) {
+        const windowStart = Math.max(1, anchorGameweek - 4);
+        const rollingRows = await pb.collection("player_match_stats").getFullList({
+            filter: `gameweek >= ${windowStart} && gameweek <= ${anchorGameweek}`,
+        });
+        const totalsByPlayer = new Map(
+            players.map((player) => [player.id, {
+                minutes: 0,
+                expected_goals: 0,
+                expected_assists: 0,
+            }])
+        );
+
+        for (const row of rollingRows) {
+            const totals = totalsByPlayer.get(row.player);
+            if (!totals) {
+                continue;
+            }
+            totals.minutes += Number(row.minutes) || 0;
+            totals.expected_goals += Number(row.expected_goals) || 0;
+            totals.expected_assists += Number(row.expected_assists) || 0;
+        }
+
+        const rollingRecords = players.map((player) => {
+            const totals = totalsByPlayer.get(player.id);
+            const expectedGoals = Number(totals.expected_goals.toFixed(2));
+            const expectedAssists = Number(totals.expected_assists.toFixed(2));
+            const expectedGoalInvolvements =
+                Number((totals.expected_goals + totals.expected_assists).toFixed(2));
+            const expectedGoalsPer90 = totals.minutes === 0
+                ? 0
+                : Number((totals.expected_goals / totals.minutes * 90).toFixed(2));
+            const expectedAssistsPer90 = totals.minutes === 0
+                ? 0
+                : Number((totals.expected_assists / totals.minutes * 90).toFixed(2));
+
+            return {
+                player_id: player.player_id,
+                minutes_last5: totals.minutes,
+                expected_goals_last5: expectedGoals,
+                expected_assists_last5: expectedAssists,
+                expected_goal_involvements_last5: expectedGoalInvolvements,
+                expected_goals_per90_last5: expectedGoalsPer90,
+                expected_assists_per90_last5: expectedAssistsPer90,
+            };
+        });
+        const existingPlayersByKey = new Map(
+            players.map((player) => [player.player_id, player])
+        );
+        const rollingResult = await syncRecords(
+            pb,
+            "players",
+            rollingRecords,
+            existingPlayersByKey,
+            (record) => record.player_id
+        );
+        console.log(
+            `Last5 GW${windowStart}-${anchorGameweek}: ${rollingResult.written} written / ${rollingResult.unchanged} unchanged`
         );
     }
 
