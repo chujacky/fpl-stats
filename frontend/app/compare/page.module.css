@@ -52,7 +52,7 @@
   cursor: pointer;
   text-align: left;
 
-  & + & {
+  &+& {
     border-top: 1px solid var(--border);
   }
 
@@ -149,7 +149,6 @@
   }
 
   thead th {
-    background-color: #f9fafb;
     color: var(--muted-foreground);
     font-size: clamp(0.58rem, 2.1vw, 0.75rem);
     font-weight: 700;
@@ -159,6 +158,7 @@
   }
 
   tbody th {
+    font-size: 0.9rem;
     font-weight: 600;
   }
 
@@ -175,42 +175,32 @@
     transition: background-color 140ms ease;
   }
 
-  tbody tr:nth-child(even) th,
-  tbody tr:nth-child(even) td {
-    background-color: #f3f6fa;
-  }
-
-  tbody tr:hover th,
-  tbody tr:hover td {
-    background-color: #e7edf5;
-  }
-
   tbody tr+tr th,
   tbody tr+tr td {
     border-top-width: 2px;
   }
 }
 
-:global(html.dark) .compareTable thead th {
+.compareTable thead th {
   border-color: var(--border);
   background-color: #192431;
   color: var(--muted-foreground);
 }
 
-:global(html.dark) .compareTable tbody th,
-:global(html.dark) .compareTable tbody td {
+.compareTable tbody th,
+.compareTable tbody td {
   border-color: var(--border);
   background-color: var(--card);
   color: var(--foreground);
 }
 
-:global(html.dark) .compareTable tbody tr:nth-child(even) th,
-:global(html.dark) .compareTable tbody tr:nth-child(even) td {
+.compareTable tbody tr:nth-child(even) th,
+.compareTable tbody tr:nth-child(even) td {
   background-color: #17212c;
 }
 
-:global(html.dark) .compareTable tbody tr:hover th,
-:global(html.dark) .compareTable tbody tr:hover td {
+.compareTable tbody tr:hover th,
+.compareTable tbody tr:hover td {
   background-color: #20302f;
 }
 

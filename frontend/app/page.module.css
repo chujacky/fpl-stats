@@ -98,25 +98,44 @@
   }
 }
 
-:global(html.dark) .playersGrid :global(.gridjs-th):nth-child(1),
-:global(html.dark) .playersGrid :global(.gridjs-td):nth-child(1) {
+.playersGrid :global(.gridjs-th):nth-child(1),
+.playersGrid :global(.gridjs-td):nth-child(1) {
   text-align: left;
 }
 
-:global(html.dark) .playersGrid :global(.gridjs-td),
-:global(html.dark) .playersGrid :global(.gridjs-th) {
+.playersGrid :global(.gridjs-td),
+.playersGrid :global(.gridjs-th) {
   font-family: var(--font-geist-mono);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
-:global(html.dark) .playersGrid :global(.gridjs-td):first-child {
+.playersGrid :global(.gridjs-td):first-child {
   color: #f3f7fb;
 }
 
 .playersGrid {
+  :global(.gridjs-pagination) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+
   :global(.gridjs-pagination) :global(.gridjs-summary) {
+    flex: 1 1 auto;
+    min-width: 0;
+    float: none;
+    margin-top: 0;
     font-size: clamp(0.72rem, 1vw, 0.9rem);
+  }
+
+  :global(.gridjs-pagination) :global(.gridjs-pages) {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    float: none;
+    gap: 0;
   }
 
   :global(.gridjs-pagination) :global(.gridjs-pages) button {
@@ -126,12 +145,19 @@
   }
 }
 
-:global(html.dark) .playersGrid :global(.gridjs-search-input) {
+.playersGrid :global(.gridjs-search-input) {
   border-color: var(--border);
   border-radius: var(--radius-md);
   background-color: var(--card);
   color: var(--foreground);
   font-size: 1rem;
+}
+
+@media (min-width: 769px) {
+  .playersGrid :global(.gridjs-pagination) :global(.gridjs-summary) {
+    height: 36.4px;
+    line-height: 36.4px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -149,7 +175,7 @@
     }
 
     :global(.gridjs-table) {
-      min-width: 820px;
+      min-width: 898px;
     }
 
     :global(.gridjs-th):nth-child(1),
@@ -197,11 +223,11 @@
     }
   }
 
-  :global(html.dark) .playersGrid :global(.gridjs-tbody) :global(.gridjs-tr):nth-child(even) :global(.gridjs-td):first-child {
+  .playersGrid :global(.gridjs-tbody) :global(.gridjs-tr):nth-child(even) :global(.gridjs-td):first-child {
     background-color: #17212c;
   }
 
-  :global(html.dark) .playersGrid :global(.gridjs-tbody) :global(.gridjs-tr):hover :global(.gridjs-td):first-child {
+  .playersGrid :global(.gridjs-tbody) :global(.gridjs-tr):hover :global(.gridjs-td):first-child {
     background-color: #20302f;
   }
 }

@@ -102,6 +102,7 @@
 }
 
 .riseCard {
+
   .summaryIcon,
   strong {
     color: #55cda3;
@@ -109,6 +110,7 @@
 }
 
 .fallCard {
+
   .summaryIcon,
   strong {
     color: #ff7b83;
@@ -116,6 +118,7 @@
 }
 
 .nearCard {
+
   .summaryIcon,
   strong {
     color: #f2b85f;
@@ -238,6 +241,7 @@
 }
 
 .table {
+
   th,
   td {
     padding: 0.55rem 0.85rem;
@@ -261,6 +265,7 @@
 }
 
 .table {
+
   tbody tr:last-child th,
   tbody tr:last-child td {
     border-bottom: 0;
@@ -475,6 +480,7 @@
   }
 
   .table {
+
     th:nth-child(2),
     td:nth-child(2) {
       display: none;

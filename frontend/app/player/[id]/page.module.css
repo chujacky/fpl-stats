@@ -52,33 +52,33 @@
   }
 }
 
-:global(html.dark) .playerStatsGrid :global(.gridjs-td):first-child {
+.playerStatsGrid :global(.gridjs-td):first-child {
   color: #f3f7fb;
 }
 
-:global(html.dark) .playerStatsGrid :global(.gridjs-td):first-child {
+.playerStatsGrid :global(.gridjs-td):first-child {
   font-weight: 600;
 }
 
-:global(html.dark) .playerStatsGrid :global(.gridjs-td) {
+.playerStatsGrid :global(.gridjs-td) {
   font-family: var(--font-geist-mono);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
-:global(html.dark) .playerStatsGrid :global(.gridjs-th):nth-child(-n + 2) {
+.playerStatsGrid :global(.gridjs-th):nth-child(-n + 2) {
   background-color: #192431;
 }
 
-:global(html.dark) .playerStatsGrid :global(.gridjs-td):nth-child(-n + 2) {
+.playerStatsGrid :global(.gridjs-td):nth-child(-n + 2) {
   background-color: #121b25;
 }
 
-:global(html.dark) .playerStatsGrid :global(.gridjs-tbody) :global(.gridjs-tr):nth-child(even) :global(.gridjs-td):nth-child(-n + 2) {
+.playerStatsGrid :global(.gridjs-tbody) :global(.gridjs-tr):nth-child(even) :global(.gridjs-td):nth-child(-n + 2) {
   background-color: #17212c;
 }
 
-:global(html.dark) .playerStatsGrid :global(.gridjs-tbody) :global(.gridjs-tr):hover :global(.gridjs-td):nth-child(-n + 2) {
+.playerStatsGrid :global(.gridjs-tbody) :global(.gridjs-tr):hover :global(.gridjs-td):nth-child(-n + 2) {
   background-color: #20302f;
 }
 
