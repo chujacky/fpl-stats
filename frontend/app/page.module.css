@@ -56,10 +56,10 @@
 
   :global(.gridjs-th):nth-child(n + 2),
   :global(.gridjs-td):nth-child(n + 2) {
-    width: 7.8%;
+    width: 6%;
   }
 
-  :global(.gridjs-th):nth-child(n + 2):nth-child(-n + 11) {
+  :global(.gridjs-th):nth-child(n + 2):nth-child(-n + 14) {
     font-size: 0.82rem;
   }
 }
@@ -175,7 +175,7 @@
     }
 
     :global(.gridjs-table) {
-      min-width: 898px;
+      min-width: 962px;
     }
 
     :global(.gridjs-th):nth-child(1),
