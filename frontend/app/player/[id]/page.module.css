@@ -12,6 +12,138 @@
   }
 }
 
+.playerFullName {
+  margin: 0;
+}
+
+.chipRow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.priceChip {
+  border-color: var(--border);
+  background: #192431;
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.statusFit {
+  color: #63d2aa;
+  background: rgba(99, 210, 170, 0.12);
+  border-color: rgba(99, 210, 170, 0.4);
+}
+
+.statusDoubtful {
+  color: #e8b34b;
+  background: rgba(232, 179, 75, 0.12);
+  border-color: rgba(232, 179, 75, 0.4);
+}
+
+.statusInjured {
+  color: #f26d6d;
+  background: rgba(242, 109, 109, 0.12);
+  border-color: rgba(242, 109, 109, 0.4);
+}
+
+.statusSuspended {
+  color: #f08c4a;
+  background: rgba(240, 140, 74, 0.12);
+  border-color: rgba(240, 140, 74, 0.4);
+}
+
+.statusUnavailable {
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border-color: var(--border);
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.summaryCard {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.summaryLabel {
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.summaryValue {
+  margin-top: 0.25rem;
+  color: var(--foreground);
+  font-size: 1.35rem;
+  font-family: var(--font-geist-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.summarySub {
+  margin-top: 0.15rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.gameweekLogHeader {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.gameweekLogHeader h2 {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.gameweekLogHeader p {
+  margin: 0.25rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.toggleButton {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.toggleButton:hover {
+  background: #20302f;
+}
+
 .playerPageLoading {
   min-height: 45vh;
 }
@@ -38,7 +170,7 @@
 
   :global(.gridjs-th),
   :global(.gridjs-td) {
-    width: calc(100% / 14);
+    width: calc(100% / 10);
   }
 
   :global(.gridjs-th):nth-child(n + 2),
@@ -46,10 +178,6 @@
     font-size: 0.82rem;
   }
 
-  :global(.gridjs-tbody) :global(.gridjs-tr):last-child :global(.gridjs-td) {
-    border-top: 2px solid var(--border);
-    font-weight: 700;
-  }
 }
 
 .playerStatsGrid :global(.gridjs-td):first-child {
@@ -89,13 +217,19 @@
     }
 
     :global(.gridjs-table) {
-      min-width: 860px;
+      min-width: 700px;
     }
 
     :global(.gridjs-th):nth-child(n + 2),
     :global(.gridjs-td):nth-child(n + 2) {
       font-size: 0.68rem;
     }
+  }
+}
+
+@media (max-width: 640px) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

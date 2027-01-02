@@ -103,6 +103,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background-color: var(--card);
+  font-size: 0.92rem;
 }
 
 .compareRemove {
@@ -111,7 +112,8 @@
   background: transparent;
   color: var(--muted-foreground);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: 0.92rem;
+  line-height: 1;
 }
 
 .compareRemove {
@@ -127,6 +129,7 @@
 
 .compareTableWrap {
   width: 100%;
+  max-width: 900px;
   margin-top: 1.5rem;
   overflow-x: auto;
   border: 1px solid var(--border);
@@ -139,12 +142,12 @@
   border-collapse: collapse;
   background-color: var(--card);
   color: var(--foreground);
+  text-align: center;
 
   th,
   td {
-    padding: clamp(0.35rem, 2vw, 0.75rem) clamp(0.3rem, 2.2vw, 1rem);
+    padding: 10px;
     border: 1px solid var(--border);
-    text-align: left;
     overflow-wrap: anywhere;
   }
 
@@ -158,15 +161,19 @@
   }
 
   tbody th {
-    font-size: 0.9rem;
-    font-weight: 600;
+    color: var(--muted-foreground);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+    border-right: 2px solid var(--border);
   }
 
   tbody td {
     font-family: var(--font-geist-mono);
     font-variant-numeric: tabular-nums;
     font-size: 0.9rem;
-    text-align: right;
   }
 
   tbody th,
@@ -187,19 +194,22 @@
   color: var(--muted-foreground);
 }
 
-.compareTable tbody th,
+.compareTable tbody th {
+  border-color: var(--border);
+  background-color: #192431;
+  color: var(--muted-foreground);
+}
+
 .compareTable tbody td {
   border-color: var(--border);
   background-color: var(--card);
   color: var(--foreground);
 }
 
-.compareTable tbody tr:nth-child(even) th,
 .compareTable tbody tr:nth-child(even) td {
   background-color: #17212c;
 }
 
-.compareTable tbody tr:hover th,
 .compareTable tbody tr:hover td {
   background-color: #20302f;
 }

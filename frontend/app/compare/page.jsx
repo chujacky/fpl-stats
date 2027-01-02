@@ -181,7 +181,7 @@ export default function ComparePlayersPage() {
                                     onClick={() => removePlayer(player.player_id)}
                                     aria-label={`Remove ${player.web_name}`}
                                 >
-                                    Remove
+                                    <span aria-hidden="true">×</span>
                                 </button>
                             </li>
                         ))}

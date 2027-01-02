@@ -37,6 +37,7 @@ export default function PlayerDetailClient() {
     const [rows, setRows] = useState([]);
     const [loading, setLoading] = useState(true);
     const [teamsMap, setTeamsMap] = useState({});
+    const [expanded, setExpanded] = useState(false);
 
     useEffect(() => {
         async function fetchTeams() {
@@ -72,35 +73,14 @@ export default function PlayerDetailClient() {
                         m.goals_scored,
                         m.assists,
                         m.clean_sheets,
-                        m.goals_conceded,
                         m.bonus,
-                        m.yellow_cards,
-                        m.red_cards,
-                        m.saves,
-                        m.expected_goals,
-                        m.expected_assists,
+                        Number(m.expected_goals ?? 0).toFixed(2),
+                        Number(m.expected_assists ?? 0).toFixed(2),
                         m.defensive_contribution,
                     ];
                 });
 
-                const totals = weeklyRows.reduce(
-                    (sums, row) =>
-                        sums.map((sum, index) => {
-                            const value = Number(row[index + 2]);
-                            return sum + (Number.isFinite(value) ? value : 0);
-                        }),
-                    Array(12).fill(0)
-                );
-                const totalRow = [
-                    "Total",
-                    "",
-                    ...totals.map((total, index) =>
-                        index === 9 || index === 10 ? total.toFixed(2) : total
-                    ),
-                ];
-
-                const formattedRows = [...weeklyRows, totalRow];
-                setRows(formattedRows);
+                setRows(weeklyRows);
             } catch (err) {
                 console.error("Error fetching player stats:", err);
             } finally {
@@ -118,19 +98,121 @@ export default function PlayerDetailClient() {
             </main>
         );
     }
+    const apps = rows.filter((row) => Number(row[2]) > 0).length;
+    const points = player.total_points ?? 0;
+    const pointsPerAppearance = apps === 0
+        ? 0
+        : Number(points) / apps;
+    const statusInfo = {
+        a: { label: "Fit", className: "statusFit" },
+        d: { label: "Doubtful", className: "statusDoubtful" },
+        i: { label: "Injured", className: "statusInjured" },
+        s: { label: "Suspended", className: "statusSuspended" },
+        u: { label: "Unavailable", className: "statusUnavailable" },
+        n: { label: "Not in squad", className: "statusUnavailable" },
+    };
+    const distinctGameweeks = [...new Set(rows.map((row) => row[0]))]
+        .sort((a, b) => b - a);
+    const cutoff = distinctGameweeks.length > 5
+        ? distinctGameweeks[4]
+        : null;
+    const visibleRows = expanded || cutoff == null
+        ? rows
+        : rows.filter((row) => row[0] >= cutoff);
+    const summaryCards = [
+        {
+            label: "Points",
+            value: points,
+            sub: `${pointsPerAppearance.toFixed(1)} points per appearance`,
+        },
+        {
+            label: "Form",
+            value: Number(player.form ?? 0).toFixed(1),
+            sub: "last 30 days",
+        },
+        {
+            label: "Minutes",
+            value: Number(player.minutes ?? 0).toLocaleString(),
+            sub: `${apps} apps`,
+        },
+        {
+            label: "Goals",
+            value: player.goals_scored ?? 0,
+            sub: `xG ${Number(player.expected_goals ?? 0).toFixed(2)}`,
+        },
+        {
+            label: "Assists",
+            value: player.assists ?? 0,
+            sub: `xA ${Number(player.expected_assists ?? 0).toFixed(2)}`,
+        },
+        {
+            label: "xG last 5",
+            value: Number(player.expected_goals_last5 ?? 0).toFixed(2),
+            sub: `xA L5 ${Number(player.expected_assists_last5 ?? 0).toFixed(2)}`,
+        },
+        {
+            label: "Clean sheets",
+            value: player.clean_sheets ?? 0,
+            sub: `DC ${player.defensive_contribution ?? 0}`,
+        },
+        {
+            label: "Bonus",
+            value: player.bonus ?? 0,
+            sub: "season total",
+        },
+    ];
+
     return (
         <main className="app-page">
             <header className={styles.playerPageSummary}>
                 <h1 className="app-page-title">{player.web_name}</h1>
-                <p>
-                    Team: {teamsMap[player.team_id] || player.team_id} | Position: {["GK", "DEF", "MID", "FW"][player.position - 1]}
+                <p className={styles.playerFullName}>
+                    {[player.first_name, player.second_name].filter(Boolean).join(" ")}
                 </p>
+                <div className={styles.chipRow}>
+                    <span className={styles.chip}>
+                        {["GK", "DEF", "MID", "FW"][player.position - 1]}
+                    </span>
+                    <span className={styles.chip}>
+                        {teamsMap[player.team_id] || player.team_id}
+                    </span>
+                    <span className={`${styles.chip} ${styles.priceChip}`}>
+                        £{(Number(player.now_cost ?? 0) / 10).toFixed(1)}m
+                    </span>
+                    {statusInfo[player.status] && (
+                        <span
+                            className={`${styles.chip} ${styles[statusInfo[player.status].className]}`}
+                        >
+                            {statusInfo[player.status].label}
+                        </span>
+                    )}
+                </div>
             </header>
+
+            <section className={styles.summaryGrid} aria-label="Season summary">
+                {summaryCards.map((card) => (
+                    <article className={styles.summaryCard} key={card.label}>
+                        <div className={styles.summaryLabel}>{card.label}</div>
+                        <div className={styles.summaryValue}>{card.value}</div>
+                        <div className={styles.summarySub}>{card.sub}</div>
+                    </article>
+                ))}
+            </section>
+
+            <div className={styles.gameweekLogHeader}>
+                <h2>Gameweek log</h2>
+                <p>
+                    {expanded
+                        ? "All gameweeks"
+                        : "Last 5 gameweeks · most recent first"}
+                </p>
+            </div>
 
             <p className="mobile-scroll-hint">Swipe horizontally to see more stats</p>
             <div className={styles.playerStatsGrid}>
                 <Grid
-                    data={rows}
+                    key={expanded ? "all" : "last5"}
+                    data={visibleRows}
                     columns={[
                         "GW",
                         "Opponent",
@@ -138,11 +220,7 @@ export default function PlayerDetailClient() {
                         "G",
                         "A",
                         "CS",
-                        "GC",
                         "B",
-                        "YC",
-                        "RC",
-                        "S",
                         "xG",
                         "xA",
                         "DC",
@@ -152,6 +230,16 @@ export default function PlayerDetailClient() {
                     loading={loading}
                 />
             </div>
+            {distinctGameweeks.length > 5 && (
+                <button
+                    type="button"
+                    className={styles.toggleButton}
+                    aria-expanded={expanded}
+                    onClick={() => setExpanded((current) => !current)}
+                >
+                    {expanded ? "Show last 5 gameweeks" : "Show all gameweeks"}
+                </button>
+            )}
         </main>
     );
 }
